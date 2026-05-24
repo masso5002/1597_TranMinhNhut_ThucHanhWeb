@@ -1,0 +1,305 @@
+﻿html {
+  font-size: 14px;
+}
+
+@media (min-width: 768px) {
+  html {
+    font-size: 16px;
+  }
+}
+
+.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
+  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+}
+
+html {
+  position: relative;
+  min-height: 100%;
+}
+
+body {
+  margin-bottom: 60px;
+}
+
+:root {
+    --lab-bg: #f2f2f2;
+    --lab-header: #c7cc19;
+    --lab-nav: #ffa486;
+    --lab-sidebar: #199cff;
+    --lab-footer: #333;
+    --lab-button: #04AA6D;
+    --lab-danger: #dc3545;
+}
+
+body {
+    background-color: var(--lab-bg) !important;
+    font-family: Arial, sans-serif;
+}
+
+/* Header / Navbar */
+.main-nav {
+    background-color: var(--lab-header) !important;
+    box-shadow: none;
+}
+
+.navbar-brand {
+    color: white !important;
+    font-weight: bold;
+}
+
+.nav-link {
+    color: white !important;
+    font-weight: 500;
+    border-radius: 4px;
+    padding: 10px 18px !important;
+}
+
+    .nav-link:hover,
+    .nav-link.active {
+        background-color: var(--lab-nav) !important;
+        color: white !important;
+    }
+
+/* Cart */
+.cart-icon-wrapper {
+    color: white !important;
+    position: relative;
+    text-decoration: none;
+}
+
+.cart-badge {
+    background-color: var(--lab-button);
+    color: white;
+    border-radius: 50%;
+    padding: 2px 6px;
+    font-size: 12px;
+}
+
+/* Card form */
+.lab-card {
+    background-color: white;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    padding: 24px;
+}
+
+.lab-title {
+    background-color: var(--lab-header);
+    color: white;
+    padding: 14px 18px;
+    border-radius: 5px;
+    text-align: center;
+    margin-bottom: 20px;
+    font-weight: bold;
+}
+
+.lab-info-box {
+    background-color: var(--lab-nav);
+    color: white;
+    padding: 14px;
+    border-radius: 5px;
+    margin-bottom: 20px;
+}
+
+/* Button */
+.lab-btn,
+.btn-primary {
+    background-color: var(--lab-button) !important;
+    border-color: var(--lab-button) !important;
+    color: white !important;
+}
+
+    .lab-btn:hover,
+    .btn-primary:hover {
+        background-color: #038b59 !important;
+        border-color: #038b59 !important;
+    }
+
+.lab-btn-secondary,
+.btn-secondary {
+    background-color: var(--lab-nav) !important;
+    border-color: var(--lab-nav) !important;
+    color: white !important;
+}
+
+.lab-btn-danger,
+.btn-danger {
+    background-color: var(--lab-danger) !important;
+    border-color: var(--lab-danger) !important;
+    color: white !important;
+}
+
+/* Product */
+.product-card {
+    background-color: white;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+}
+
+.product-price,
+.lab-price {
+    color: var(--lab-button);
+    font-weight: bold;
+}
+
+/* Sidebar */
+.sidebar-card {
+    background-color: white;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+}
+
+.sidebar-title {
+    background-color: var(--lab-sidebar);
+    color: white;
+    padding: 12px 15px;
+    margin: 0;
+    font-weight: bold;
+}
+
+.category-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+    .category-list a {
+        display: block;
+        padding: 10px 15px;
+        color: #333;
+        text-decoration: none;
+    }
+
+        .category-list a:hover,
+        .category-list a.active {
+            background-color: var(--lab-nav);
+            color: white;
+        }
+
+/* Footer */
+footer {
+    background-color: var(--lab-footer) !important;
+    color: white !important;
+}
+
+/* Image */
+.lab-image-box {
+    background-color: white;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    padding: 12px;
+    text-align: center;
+}
+
+.lab-preview-img {
+    max-height: 260px;
+    object-fit: contain;
+}
+
+
+/* ===== FIX HIỂN THỊ SẢN PHẨM ===== */
+
+.product-card {
+    height: 100%;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    overflow: hidden;
+    background-color: #fff;
+    transition: 0.25s ease;
+}
+
+    .product-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 8px 18px rgba(0, 0, 0, 0.12);
+    }
+
+.product-link {
+    text-decoration: none;
+    color: inherit;
+    display: block;
+}
+
+.product-img-wrapper {
+    width: 100%;
+    height: 220px;
+    padding: 15px;
+    background-color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border-bottom: 1px solid #eee;
+}
+
+    .product-img-wrapper img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        display: block;
+    }
+
+.product-title {
+    font-size: 15px;
+    font-weight: 600;
+    color: #222;
+    line-height: 1.4;
+    min-height: 42px;
+    max-height: 42px;
+    overflow: hidden;
+    margin-bottom: 10px;
+}
+
+.product-price {
+    color: #04AA6D;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.btn-buy {
+    background-color: #04AA6D;
+    color: #fff;
+    border-radius: 6px;
+    font-weight: 500;
+    padding: 7px 10px;
+}
+
+    .btn-buy:hover {
+        background-color: #038b59;
+        color: #fff;
+    }
+
+.product-item {
+    margin-bottom: 20px;
+}
+
+
+function getWebTechCart() {
+    return JSON.parse(localStorage.getItem("webtech_cart")) || [];
+}
+
+function updateCartCount() {
+    const cart = getWebTechCart();
+    const totalQty = cart.reduce(function (sum, item) {
+        return sum + (parseInt(item.qty) || 0);
+    }, 0);
+    const desktopCartCount = document.getElementById("desktopCartCount");
+    const mobileCartCount = document.getElementById("mobileCartCount");
+    if (desktopCartCount)
+
+{
+    desktopCartCount .innerText = totalQty;
+}
+
+if (mobileCartCount) {
+    mobileCartCount .innerText = totalQty;
+}
+
+}
+
+// Cho các file view khác gọi được
+window.updateCartCount = updateCartCount;
+
+// Khi load bất kỳ trang nào cũng tự cập nhật số lượng giỏ
+document.addEventListener("DOMContentLoaded", function () {
+    updateCartCount();
+});

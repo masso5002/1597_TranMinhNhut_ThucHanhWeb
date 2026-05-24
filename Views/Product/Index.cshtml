@@ -1,0 +1,415 @@
+@using WebBanHang.Models
+@model IEnumerable<Product>
+
+@{
+    ViewData["Title"] = "Trang chủ";
+
+    var categories = ViewBag.Categories as IEnumerable<Category> ?? new List<Category>();
+    var products = Model ?? new List<Product>();
+
+    string GetCategoryName(Product product)
+    {
+        if (product.Category != null && !string.IsNullOrEmpty(product.Category.Name))
+        {
+            return product.Category.Name;
+        }
+
+        var categoryFromViewBag = categories.FirstOrDefault(c => c.Id == product.CategoryId);
+        if (categoryFromViewBag != null)
+        {
+            return categoryFromViewBag.Name;
+        }
+
+        return product.CategoryId switch
+        {
+            1 => "VGA - Card màn hình",
+            2 => "CPU - Bộ vi xử lý",
+            3 => "Laptop & Macbook",
+            4 => "Màn hình máy tính",
+            5 => "Chuột & Bàn phím",
+            _ => "Chưa phân loại"
+        };
+    }
+}
+
+<div class="container py-4">
+
+    <!-- Banner -->
+    <div class="row g-3 mb-4">
+        <div class="col-lg-8">
+            <div id="promoCarousel"
+                 class="carousel slide rounded-3 overflow-hidden shadow-sm bg-white"
+                 data-bs-ride="carousel">
+
+                <div class="carousel-inner">
+                    <div class="carousel-item active">
+                        <img src="~/images/banner-1.jpg"
+                             class="d-block w-100"
+                             style="height: 360px; object-fit: cover;"
+                             alt="Banner 1">
+                    </div>
+
+                    <div class="carousel-item">
+                        <img src="~/images/banner-2.jpg"
+                             class="d-block w-100"
+                             style="height: 360px; object-fit: cover;"
+                             alt="Banner 2">
+                    </div>
+                </div>
+
+                <button class="carousel-control-prev"
+                        type="button"
+                        data-bs-target="#promoCarousel"
+                        data-bs-slide="prev">
+                    <span class="carousel-control-prev-icon"></span>
+                </button>
+
+                <button class="carousel-control-next"
+                        type="button"
+                        data-bs-target="#promoCarousel"
+                        data-bs-slide="next">
+                    <span class="carousel-control-next-icon"></span>
+                </button>
+            </div>
+        </div>
+
+        <div class="col-lg-4 d-none d-lg-flex flex-column gap-3">
+            <div class="overflow-hidden rounded-3 shadow-sm bg-white" style="height: 172px;">
+                <img src="~/images/sub-banner-1.jpg"
+                     class="w-100 h-100"
+                     style="object-fit: cover;"
+                     alt="Sub Banner 1">
+            </div>
+
+            <div class="overflow-hidden rounded-3 shadow-sm bg-white" style="height: 172px;">
+                <img src="~/images/sub-banner-2.jpg"
+                     class="w-100 h-100"
+                     style="object-fit: cover;"
+                     alt="Sub Banner 2">
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-4">
+
+        <!-- Sidebar -->
+        <aside class="col-lg-3">
+            <div class="card border-0 shadow-sm mb-4">
+                <div class="card-header text-white fw-bold" style="background-color: #199cff;">
+                    <i class="fa-solid fa-list me-2"></i>Danh mục sản phẩm
+                </div>
+
+                <div class="list-group list-group-flush">
+                    <a href="#"
+                       class="list-group-item list-group-item-action active filter-category"
+                       data-filter="all">
+                        <i class="fa-solid fa-border-all me-2"></i>Tất cả sản phẩm
+                    </a>
+
+                    @if (categories.Any())
+                    {
+                        @foreach (var category in categories)
+                        {
+                            <a href="#"
+                               class="list-group-item list-group-item-action filter-category"
+                               data-filter="@category.Id">
+                                <i class="fa-solid fa-tag me-2"></i>@category.Name
+                            </a>
+                        }
+                    }
+                    else
+                    {
+                        <a href="#" class="list-group-item list-group-item-action filter-category" data-filter="1">
+                            <i class="fa-solid fa-tag me-2"></i>VGA - Card màn hình
+                        </a>
+                        <a href="#" class="list-group-item list-group-item-action filter-category" data-filter="2">
+                            <i class="fa-solid fa-tag me-2"></i>CPU - Bộ vi xử lý
+                        </a>
+                        <a href="#" class="list-group-item list-group-item-action filter-category" data-filter="3">
+                            <i class="fa-solid fa-tag me-2"></i>Laptop & Macbook
+                        </a>
+                        <a href="#" class="list-group-item list-group-item-action filter-category" data-filter="4">
+                            <i class="fa-solid fa-tag me-2"></i>Màn hình máy tính
+                        </a>
+                        <a href="#" class="list-group-item list-group-item-action filter-category" data-filter="5">
+                            <i class="fa-solid fa-tag me-2"></i>Chuột & Bàn phím
+                        </a>
+                    }
+                </div>
+            </div>
+
+            <div class="card border-0 shadow-sm">
+                <div class="card-header text-white fw-bold" style="background-color: #199cff;">
+                    <i class="fa-solid fa-filter me-2"></i>Lọc theo giá
+                </div>
+
+                <div class="card-body">
+                    <div class="form-check mb-2">
+                        <input class="form-check-input filter-price"
+                               type="radio"
+                               name="priceRange"
+                               id="priceAll"
+                               value="all"
+                               checked>
+                        <label class="form-check-label" for="priceAll">
+                            Tất cả mức giá
+                        </label>
+                    </div>
+
+                    <div class="form-check mb-2">
+                        <input class="form-check-input filter-price"
+                               type="radio"
+                               name="priceRange"
+                               id="price1"
+                               value="under-10m">
+                        <label class="form-check-label" for="price1">
+                            Dưới 10 triệu
+                        </label>
+                    </div>
+
+                    <div class="form-check mb-2">
+                        <input class="form-check-input filter-price"
+                               type="radio"
+                               name="priceRange"
+                               id="price2"
+                               value="10m-20m">
+                        <label class="form-check-label" for="price2">
+                            10 - 20 triệu
+                        </label>
+                    </div>
+
+                    <div class="form-check mb-2">
+                        <input class="form-check-input filter-price"
+                               type="radio"
+                               name="priceRange"
+                               id="price3"
+                               value="20m-50m">
+                        <label class="form-check-label" for="price3">
+                            20 - 50 triệu
+                        </label>
+                    </div>
+
+                    <div class="form-check">
+                        <input class="form-check-input filter-price"
+                               type="radio"
+                               name="priceRange"
+                               id="price4"
+                               value="above-50m">
+                        <label class="form-check-label" for="price4">
+                            Trên 50 triệu
+                        </label>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Product List -->
+        <section class="col-lg-9">
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                <h3 class="fw-bold mb-0" style="color: #199cff;">
+                    <i class="fa-solid fa-fire me-2 text-danger"></i>Sản phẩm nổi bật
+                </h3>
+
+                <a asp-controller="Product"
+                   asp-action="Add"
+                   class="btn text-white fw-semibold"
+                   style="background-color: #04AA6D;">
+                    <i class="fa-solid fa-plus me-1"></i> Thêm sản phẩm
+                </a>
+            </div>
+
+            <div class="row row-cols-1 row-cols-sm-2 row-cols-xl-3 g-4" id="productList">
+                @foreach (var product in products)
+                {
+                    var categoryName = GetCategoryName(product);
+
+                    <div class="col product-item"
+                         data-category="@product.CategoryId"
+                         data-price="@product.Price.ToString(System.Globalization.CultureInfo.InvariantCulture)">
+
+                        <div class="card h-100 border-0 shadow-sm product-card overflow-hidden">
+
+                            <a asp-controller="Product"
+                               asp-action="Display"
+                               asp-route-id="@product.Id"
+                               class="text-decoration-none text-dark">
+
+                                <div class="bg-white d-flex align-items-center justify-content-center border-bottom p-3"
+                                     style="height: 220px; overflow: hidden;">
+                                    <img src="@(string.IsNullOrEmpty(product.ImageUrl) ? "/images/placeholder.jpg" : product.ImageUrl)"
+                                         alt="@product.Name"
+                                         class="img-fluid"
+                                         style="max-width: 100%; max-height: 100%; object-fit: contain;">
+                                </div>
+
+                                <div class="card-body">
+                                    <h5 class="card-title fw-semibold mb-2"
+                                        style="font-size: 0.95rem; line-height: 1.4; min-height: 42px; max-height: 42px; overflow: hidden;">
+                                        @product.Name
+                                    </h5>
+
+                                    <p class="fw-bold mb-2" style="color: #04AA6D;">
+                                        @product.Price.ToString("N0")đ
+                                    </p>
+
+                                    <div class="mb-0">
+                                        <span class="badge text-white px-3 py-2"
+                                              style="background-color: #199cff;">
+                                            <i class="fa-solid fa-tag me-1"></i>
+                                            @categoryName
+                                        </span>
+                                    </div>
+                                </div>
+                            </a>
+
+                            <div class="card-footer bg-white border-0 pt-0">
+                                <button type="button"
+                                        class="btn btn-outline-primary btn-sm w-100 mb-2 add-to-cart-btn"
+                                        data-id="@product.Id"
+                                        data-name="@product.Name"
+                                        data-price="@product.Price.ToString(System.Globalization.CultureInfo.InvariantCulture)"
+                                        data-img="@(string.IsNullOrEmpty(product.ImageUrl) ? "/images/placeholder.jpg" : product.ImageUrl)">
+                                    Thêm vào giỏ
+                                </button>
+
+                                <div class="d-flex gap-2">
+                                    <a asp-controller="Product"
+                                       asp-action="Update"
+                                       asp-route-id="@product.Id"
+                                       class="btn btn-sm btn-outline-primary flex-fill">
+                                        <i class="fa-solid fa-pen-to-square me-1"></i>Sửa
+                                    </a>
+
+                                    <a asp-controller="Product"
+                                       asp-action="Delete"
+                                       asp-route-id="@product.Id"
+                                       class="btn btn-sm btn-outline-danger flex-fill">
+                                        <i class="fa-solid fa-trash-can me-1"></i>Xóa
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+
+            <div id="noProductMsg" class="text-center py-5 d-none">
+                <i class="fa-solid fa-box-open display-4 text-muted mb-3"></i>
+                <h5 class="text-muted">Không tìm thấy sản phẩm nào phù hợp với bộ lọc.</h5>
+            </div>
+        </section>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const categoryLinks = document.querySelectorAll('.filter-category');
+            const priceRadios = document.querySelectorAll('.filter-price');
+            const products = document.querySelectorAll('.product-item');
+            const noProductMsg = document.getElementById('noProductMsg');
+            const addToCartButtons = document.querySelectorAll('.add-to-cart-btn');
+
+            addToCartButtons.forEach(button => {
+                button.addEventListener('click', function () {
+                    const productData = {
+                        id: this.dataset.id,
+                        name: this.dataset.name,
+                        priceNum: parseFloat(this.dataset.price),
+                        priceText: Number(this.dataset.price).toLocaleString('vi-VN') + 'đ',
+                        img: this.dataset.img,
+                        qty: 1
+                    };
+
+                    let cart = JSON.parse(localStorage.getItem('webtech_cart')) || [];
+                    let existingItem = cart.find(item => item.id === productData.id);
+
+                    if (existingItem) {
+                        existingItem.qty += 1;
+                    } else {
+                        cart.push(productData);
+                    }
+
+                    localStorage.setItem('webtech_cart', JSON.stringify(cart));
+
+                    if (typeof updateCartCount === 'function') {
+                        updateCartCount();
+                    }
+
+                    if (typeof updateCartNoti === 'function') {
+                        updateCartNoti();
+                    }
+
+                    this.innerText = 'Đã thêm';
+                    this.classList.remove('btn-outline-primary');
+                    this.classList.add('btn-primary');
+
+                    setTimeout(() => {
+                        this.innerText = 'Thêm vào giỏ';
+                        this.classList.remove('btn-primary');
+                        this.classList.add('btn-outline-primary');
+                    }, 1200);
+                });
+            });
+
+            let activeCategory = 'all';
+            let activePrice = 'all';
+
+            categoryLinks.forEach(link => {
+                link.addEventListener('click', function (e) {
+                    e.preventDefault();
+
+                    categoryLinks.forEach(item => item.classList.remove('active'));
+                    this.classList.add('active');
+
+                    activeCategory = this.getAttribute('data-filter');
+                    filterProducts();
+                });
+            });
+
+            priceRadios.forEach(radio => {
+                radio.addEventListener('change', function () {
+                    activePrice = this.value;
+                    filterProducts();
+                });
+            });
+
+            function filterProducts() {
+                let visibleCount = 0;
+
+                products.forEach(product => {
+                    const productCategory = product.getAttribute('data-category');
+                    const productPrice = parseFloat(product.getAttribute('data-price'));
+
+                    const matchCategory =
+                        activeCategory === 'all' || productCategory === activeCategory;
+
+                    let matchPrice = false;
+
+                    if (activePrice === 'all') {
+                        matchPrice = true;
+                    } else if (activePrice === 'under-10m' && productPrice < 10000000) {
+                        matchPrice = true;
+                    } else if (activePrice === '10m-20m' && productPrice >= 10000000 && productPrice <= 20000000) {
+                        matchPrice = true;
+                    } else if (activePrice === '20m-50m' && productPrice > 20000000 && productPrice <= 50000000) {
+                        matchPrice = true;
+                    } else if (activePrice === 'above-50m' && productPrice > 50000000) {
+                        matchPrice = true;
+                    }
+
+                    if (matchCategory && matchPrice) {
+                        product.classList.remove('d-none');
+                        visibleCount++;
+                    } else {
+                        product.classList.add('d-none');
+                    }
+                });
+
+                if (noProductMsg) {
+                    noProductMsg.classList.toggle('d-none', visibleCount !== 0);
+                }
+            }
+        });
+    </script>
+}

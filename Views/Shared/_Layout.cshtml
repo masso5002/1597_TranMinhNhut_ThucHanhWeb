@@ -1,0 +1,287 @@
+@{
+    var currentController = ViewContext.RouteData.Values["controller"]?.ToString();
+}
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>@ViewData["Title"] - WebTech</title>
+
+    <!-- Bootstrap local -->
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+
+    <!-- Font Awesome CDN -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+
+    <!-- Site CSS -->
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow-sm sticky-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold d-flex align-items-center gap-2"
+               asp-controller="Product"
+               asp-action="Index">
+                <i class="fa-solid fa-microchip text-warning fs-3"></i>
+                <span>WebTech</span>
+            </a>
+
+            <div class="d-flex align-items-center d-lg-none">
+                <a asp-controller="Cart"
+                   asp-action="Index"
+                   class="position-relative text-white fs-4 me-3 text-decoration-none">
+                    <i class="fa-solid fa-cart-shopping"></i>
+                    <span id="mobileCartCount"
+                          class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-success">
+                        0
+                    </span>
+                </a>
+
+                <button class="navbar-toggler border-0"
+                        type="button"
+                        data-bs-toggle="collapse"
+                        data-bs-target="#mainMenu"
+                        aria-controls="mainMenu"
+                        aria-expanded="false"
+                        aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+            </div>
+
+            <div class="collapse navbar-collapse" id="mainMenu">
+                <ul class="navbar-nav ms-auto gap-lg-2 align-items-lg-center">
+                    <li class="nav-item">
+                        <a class="nav-link px-3 rounded @(currentController == "Product" ? "active" : "")"
+                           asp-controller="Product"
+                           asp-action="Index">
+                            <i class="fa-solid fa-house me-1"></i>
+                            Trang Chủ
+                        </a>
+                    </li>
+
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle px-3 rounded @(currentController == "Categories" || currentController == "Cart" ? "active" : "")"
+                           href="#"
+                           role="button"
+                           data-bs-toggle="dropdown"
+                           aria-expanded="false">
+                            <i class="fa-solid fa-gears me-1"></i>
+                            Quản Lý
+                        </a>
+
+                        <ul class="dropdown-menu dropdown-menu-end shadow border-0">
+                            <li>
+                                <a class="dropdown-item"
+                                   asp-controller="Product"
+                                   asp-action="Index">
+                                    <i class="fa-solid fa-box me-2 text-primary"></i>
+                                    Sản phẩm
+                                </a>
+                            </li>
+
+                            <li>
+                                <a class="dropdown-item"
+                                   asp-controller="Categories"
+                                   asp-action="Index">
+                                    <i class="fa-solid fa-layer-group me-2 text-primary"></i>
+                                    Danh mục
+                                </a>
+                            </li>
+
+                            <li>
+                                <a class="dropdown-item"
+                                   asp-controller="Orders"
+                                   asp-action="Index">
+                                    <i class="fa-solid fa-receipt me-2 text-success"></i>
+                                    Đơn hàng
+                                </a>
+                            </li>
+                        </ul>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link px-3 rounded"
+                           href="#"
+                           data-bs-toggle="modal"
+                           data-bs-target="#comingSoonModal">
+                            <i class="fa-solid fa-fire me-1 text-warning"></i>
+                            Khuyến Mãi
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link px-3 rounded"
+                           href="#"
+                           data-bs-toggle="modal"
+                           data-bs-target="#comingSoonModal">
+                            Linh Kiện PC
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link px-3 rounded"
+                           href="#"
+                           data-bs-toggle="modal"
+                           data-bs-target="#comingSoonModal">
+                            Liên Hệ
+                        </a>
+                    </li>
+
+                    <li class="nav-item d-none d-lg-block ms-2">
+                        <a asp-controller="Cart"
+                           asp-action="Index"
+                           class="position-relative text-white fs-4 text-decoration-none">
+                            <i class="fa-solid fa-cart-shopping"></i>
+                            <span id="desktopCartCount"
+                                  class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-success">
+                                0
+                            </span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main role="main" class="min-vh-100">
+        @RenderBody()
+    </main>
+
+    <footer class="bg-dark text-light pt-5 pb-4 mt-5">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-md-6">
+                    <h5 class="text-uppercase mb-4 fw-bold text-warning">
+                        WebTech Shop
+                    </h5>
+
+                    <p class="text-secondary mb-0">
+                        Hệ thống bán lẻ thiết bị mạng, máy tính, linh kiện PC và thiết bị văn phòng chuyên nghiệp hàng đầu.
+                    </p>
+                </div>
+
+                <div class="col-md-6">
+                    <h5 class="text-uppercase mb-4 fw-bold text-warning">
+                        Kết nối với chúng tôi
+                    </h5>
+
+                    <div class="d-flex gap-2 mb-3">
+                        <a href="#"
+                           data-bs-toggle="modal"
+                           data-bs-target="#comingSoonModal"
+                           class="btn btn-outline-light btn-sm rounded-circle">
+                            <i class="fa-brands fa-facebook-f"></i>
+                        </a>
+
+                        <a href="#"
+                           data-bs-toggle="modal"
+                           data-bs-target="#comingSoonModal"
+                           class="btn btn-outline-light btn-sm rounded-circle">
+                            <i class="fa-brands fa-youtube"></i>
+                        </a>
+
+                        <a href="#"
+                           data-bs-toggle="modal"
+                           data-bs-target="#comingSoonModal"
+                           class="btn btn-outline-light btn-sm rounded-circle">
+                            <i class="fa-brands fa-twitter"></i>
+                        </a>
+                    </div>
+
+                    <p class="text-secondary mb-0">
+                        Hotline:
+                        <strong class="text-white">1800.1234</strong>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal đang cập nhật -->
+    <div class="modal fade"
+         id="comingSoonModal"
+         tabindex="-1"
+         aria-labelledby="comingSoonModalLabel"
+         aria-hidden="true">
+
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 shadow-lg rounded-4">
+                <div class="modal-header border-bottom-0 pb-0">
+                    <button type="button"
+                            class="btn-close"
+                            data-bs-dismiss="modal"
+                            aria-label="Đóng"></button>
+                </div>
+
+                <div class="modal-body text-center pb-5 pt-0">
+                    <i class="fa-solid fa-person-digging text-warning display-3 mb-3"></i>
+
+                    <h4 class="fw-bold mb-3" id="comingSoonModalLabel">
+                        Tính năng đang cập nhật
+                    </h4>
+
+                    <p class="text-muted px-3">
+                        Tính năng này hiện đang được nâng cấp và hoàn thiện. Vui lòng quay lại sau nhé!
+                    </p>
+
+                    <button type="button"
+                            class="btn btn-primary px-4 mt-2"
+                            data-bs-dismiss="modal">
+                        Đã hiểu
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS local -->
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Cart count global -->
+    <script>
+        function getWebTechCart() {
+            return JSON.parse(localStorage.getItem("webtech_cart")) || [];
+        }
+
+        function updateCartCount() {
+            const cart = getWebTechCart();
+
+            const totalQty = cart.reduce(function (sum, item) {
+                return sum + (parseInt(item.qty) || 0);
+            }, 0);
+
+            const desktopCartCount = document.getElementById("desktopCartCount");
+            const mobileCartCount = document.getElementById("mobileCartCount");
+
+            if (desktopCartCount) {
+                desktopCartCount.innerText = totalQty;
+            }
+
+            if (mobileCartCount) {
+                mobileCartCount.innerText = totalQty;
+            }
+        }
+
+        function updateCartNoti() {
+            updateCartCount();
+        }
+
+        window.updateCartCount = updateCartCount;
+        window.updateCartNoti = updateCartNoti;
+
+        document.addEventListener("DOMContentLoaded", function () {
+            updateCartCount();
+        });
+    </script>
+
+    <!-- Site JS -->
+    <script src="~/js/site.js" asp-append-version="true"></script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

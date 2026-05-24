@@ -1,0 +1,231 @@
+@model WebBanHang.Models.Product
+
+@{
+    ViewData["Title"] = Model.Name;
+    var imageUrl = string.IsNullOrEmpty(Model.ImageUrl) ? "/images/placeholder.jpg" : Model.ImageUrl;
+    var categoryName = Model.Category?.Name ?? "Chưa phân loại";
+}
+
+<div class="container py-4">
+    <nav aria-label="breadcrumb" class="mb-4">
+        <ol class="breadcrumb bg-white p-3 rounded-3 shadow-sm mb-0">
+            <li class="breadcrumb-item">
+                <a asp-controller="Product" asp-action="Index" class="text-decoration-none">
+                    <i class="fa-solid fa-house me-1"></i>Trang chủ
+                </a>
+            </li>
+            <li class="breadcrumb-item">
+                <a asp-controller="Product" asp-action="Index" class="text-decoration-none">
+                    @categoryName
+                </a>
+            </li>
+            <li class="breadcrumb-item active" aria-current="page">
+                @Model.Name
+            </li>
+        </ol>
+    </nav>
+
+    <div class="card border-0 shadow-sm rounded-4 overflow-hidden bg-white">
+        <div class="card-body p-4 p-lg-5">
+            <div class="row g-5 align-items-start">
+
+                <!-- Ảnh sản phẩm -->
+                <div class="col-lg-5">
+                    <div class="border rounded-4 bg-white d-flex align-items-center justify-content-center p-4"
+                         style="height: 460px; overflow: hidden;">
+                        <img src="@imageUrl"
+                             alt="@Model.Name"
+                             class="img-fluid"
+                             style="max-width: 100%; max-height: 100%; object-fit: contain;" />
+                    </div>
+                </div>
+
+                <!-- Thông tin sản phẩm -->
+                <div class="col-lg-7">
+                    <span class="badge text-white mb-3" style="background-color: #199cff;">
+                        @categoryName
+                    </span>
+
+                    <h1 class="h3 fw-bold lh-base mb-3">
+                        @Model.Name
+                    </h1>
+
+                    <div class="display-6 fw-bold mb-4" style="color: #04AA6D;">
+                        @Model.Price.ToString("N0")đ
+                    </div>
+
+                    <hr class="mb-4" />
+
+                    <div class="border rounded-3 p-3 mb-4" style="background-color: #fff8f5; border-style: dashed !important;">
+                        <h5 class="fw-bold mb-3" style="color: #dc3545;">
+                            <i class="fa-solid fa-gift me-2"></i>Ưu đãi dành cho bạn
+                        </h5>
+
+                        <ul class="mb-0 lh-lg">
+                            <li>Miễn phí vận chuyển tận nhà trên toàn quốc.</li>
+                            <li>Giảm thêm 500.000đ khi thanh toán qua VNPay.</li>
+                            <li>Hỗ trợ trả góp 0% qua thẻ tín dụng.</li>
+                        </ul>
+                    </div>
+
+                    <div class="row g-3 mb-3">
+                        <div class="col-md-6">
+                            <button onclick="buyOnlyThis()"
+                                    class="btn btn-danger w-100 py-3 fw-bold">
+                                MUA NGAY
+                                <br />
+                                <small class="fw-normal">Giao tận nhà hoặc nhận tại shop</small>
+                            </button>
+                        </div>
+
+                        <div class="col-md-6">
+                            <button onclick="addToCart()"
+                                    class="btn btn-outline-primary w-100 py-3 fw-bold">
+                                <i class="fa-solid fa-cart-plus me-2"></i>
+                                THÊM VÀO GIỎ
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="d-flex flex-wrap gap-2">
+                        <a asp-controller="Product"
+                           asp-action="Update"
+                           asp-route-id="@Model.Id"
+                           class="btn btn-outline-primary">
+                            <i class="fa-solid fa-pen-to-square me-1"></i>Sửa sản phẩm
+                        </a>
+
+                        <a asp-controller="Product"
+                           asp-action="Index"
+                           class="btn btn-outline-secondary">
+                            <i class="fa-solid fa-arrow-left me-1"></i>Tiếp tục mua sắm
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Chính sách -->
+    <div class="row g-4 mt-4">
+        <div class="col-md-6">
+            <div class="card border-0 shadow-sm rounded-4 h-100">
+                <div class="card-body p-4">
+                    <h4 class="fw-bold mb-4 pb-2 border-bottom">
+                        Chính sách bán hàng
+                    </h4>
+
+                    <ul class="list-unstyled mb-0 lh-lg">
+                        <li><i class="fa-solid fa-truck-fast me-2 text-primary"></i>Giao hàng siêu tốc trong 2h tại TP.HCM</li>
+                        <li><i class="fa-solid fa-shield-halved me-2 text-primary"></i>Bảo hành chính hãng lên đến 36 tháng</li>
+                        <li><i class="fa-solid fa-rotate-left me-2 text-primary"></i>Lỗi là đổi mới trong 30 ngày tận nhà</li>
+                        <li><i class="fa-solid fa-box-open me-2 text-primary"></i>Đồng kiểm trước khi thanh toán</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="card border-0 shadow-sm rounded-4 h-100">
+                <div class="card-body p-4 d-flex align-items-center justify-content-center text-center">
+                    <div>
+                        <h4 class="fw-bold mb-3">Cần hỗ trợ tư vấn?</h4>
+
+                        <div class="d-flex align-items-center justify-content-center">
+                            <i class="fa-solid fa-phone-volume text-success display-5 me-3"></i>
+
+                            <div class="text-start">
+                                <div class="fw-bold text-danger display-6">1800.1234</div>
+                                <div class="text-muted fw-bold">Hỗ trợ 24/7</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Mô tả -->
+    <div class="card border-0 shadow-sm rounded-4 mt-4">
+        <div class="card-body p-4 p-lg-5">
+            <h3 class="fw-bold mb-4 pb-3 border-bottom">
+                Đặc điểm nổi bật
+            </h3>
+
+            <p class="text-secondary mb-0"
+               style="line-height: 1.9; text-align: justify; font-size: 1.05rem;">
+                @Model.Description
+            </p>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="successCartModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-sm">
+        <div class="modal-content border-0 shadow-lg rounded-4">
+            <div class="modal-body text-center p-4">
+                <i class="fa-solid fa-circle-check text-success mb-3" style="font-size: 3rem;"></i>
+                <h5 class="fw-bold">Đã thêm vào giỏ!</h5>
+                <p class="text-muted small mb-0">Sản phẩm đã nằm trong giỏ hàng của bạn.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        const productData = {
+            id: '@Model.Id',
+            name: '@Html.Raw(System.Text.Encodings.Web.JavaScriptEncoder.Default.Encode(Model.Name))',
+            priceNum: @Model.Price.ToString(System.Globalization.CultureInfo.InvariantCulture),
+            priceText: '@Model.Price.ToString("N0")đ',
+            img: '@imageUrl'
+        };
+
+        function addToCart() {
+            let cart = JSON.parse(localStorage.getItem('webtech_cart')) || [];
+            let existingItem = cart.find(item => item.id === productData.id);
+
+            if (existingItem) {
+                existingItem.qty += 1;
+            } else {
+                cart.push({
+                    id: productData.id,
+                    name: productData.name,
+                    priceNum: productData.priceNum,
+                    priceText: productData.priceText,
+                    img: productData.img,
+                    qty: 1
+                });
+            }
+
+            localStorage.setItem('webtech_cart', JSON.stringify(cart));
+            updateCartCount();
+
+            if (typeof updateCartNoti === 'function') {
+                updateCartNoti();
+            }
+
+            const myModal = new bootstrap.Modal(document.getElementById('successCartModal'));
+            myModal.show();
+
+            setTimeout(() => {
+                myModal.hide();
+            }, 1500);
+        }
+
+        function buyOnlyThis() {
+            const newCart = [{
+                id: productData.id,
+                name: productData.name,
+                priceNum: productData.priceNum,
+                priceText: productData.priceText,
+                img: productData.img,
+                qty: 1
+            }];
+
+            localStorage.setItem('webtech_cart', JSON.stringify(newCart));
+            window.location.href = '@Url.Action("Index", "Cart")';
+        }
+    </script>
+}
