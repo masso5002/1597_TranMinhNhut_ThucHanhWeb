@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Admin Panel</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+    <link rel="stylesheet" href="~/css/admin.css" asp-append-version="true" />
+</head>
+<body>
+    <div class="admin-shell">
+        <!-- Sidebar -->
+        <aside class="admin-sidebar">
+            <div class="sidebar-header">
+                <i class="fa-solid fa-microchip text-warning me-2"></i>
+                <span>Admin Panel</span>
+            </div>
+            
+            <nav class="mt-4 d-flex flex-column gap-2">
+                <a asp-area="Admin" asp-controller="Dashboard" asp-action="Index" 
+                   class="nav-link text-decoration-none @(ViewContext.RouteData.Values["controller"]?.ToString() == "Dashboard" ? "active" : "")">
+                    <i class="fa-solid fa-gauge w-20px text-center me-2"></i> Dashboard
+                </a>
+                
+                <a asp-area="Admin" asp-controller="Product" asp-action="Index" 
+                   class="nav-link text-decoration-none @(ViewContext.RouteData.Values["controller"]?.ToString() == "Product" ? "active" : "")">
+                    <i class="fa-solid fa-box w-20px text-center me-2"></i> Quản lý sản phẩm
+                </a>
+                
+                <a asp-area="Admin" asp-controller="Category" asp-action="Index" 
+                   class="nav-link text-decoration-none @(ViewContext.RouteData.Values["controller"]?.ToString() == "Category" ? "active" : "")">
+                    <i class="fa-solid fa-layer-group w-20px text-center me-2"></i> Quản lý danh mục
+                </a>
+
+                <a asp-area="Admin" asp-controller="Order" asp-action="Index" 
+                   class="nav-link text-decoration-none @(ViewContext.RouteData.Values["controller"]?.ToString() == "Order" ? "active" : "")">
+                    <i class="fa-solid fa-receipt w-20px text-center me-2"></i> Quản lý đơn hàng
+                </a>
+            </nav>
+
+            <div class="mt-auto p-3">
+                <a asp-area="" asp-controller="Product" asp-action="Index" class="btn btn-outline-light w-100 rounded-pill">
+                    <i class="fa-solid fa-arrow-left me-2"></i> Về cửa hàng
+                </a>
+            </div>
+        </aside>
+
+        <!-- Content -->
+        <div class="admin-main">
+            <header class="admin-topbar">
+                <h4 class="admin-topbar-title mb-0 fw-bold text-dark">Quản trị hệ thống</h4>
+                <div class="admin-topbar-actions">
+                    <span class="admin-user-name text-muted"><i class="fa-solid fa-user-shield me-1"></i> Quản trị viên</span>
+                    <form asp-area="" asp-controller="Account" asp-action="Logout" method="post" class="m-0">
+                        @Html.AntiForgeryToken()
+                        <button type="submit" class="btn btn-danger btn-sm rounded-pill px-3 admin-logout-btn">
+                            <i class="fa-solid fa-right-from-bracket me-1"></i> Đăng xuất
+                        </button>
+                    </form>
+                </div>
+            </header>
+
+            <main class="admin-content">
+                @RenderBody()
+            </main>
+        </div>
+    </div>
+
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

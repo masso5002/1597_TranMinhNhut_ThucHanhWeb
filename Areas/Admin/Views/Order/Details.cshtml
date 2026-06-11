@@ -1,0 +1,237 @@
+@model WebBanHang.Models.Order
+
+@{
+    ViewData["Title"] = "Chi tiết đơn hàng";
+    var status = Model.Status?.Trim() ?? "Pending";
+}
+
+<div class="admin-detail-page fade-in">
+    <div class="admin-page-header">
+        <div>
+            <h1 class="admin-page-title">
+                <i class="fa-solid fa-receipt me-2 text-primary"></i>Chi tiết đơn hàng #@Model.Id
+            </h1>
+            <p class="admin-page-subtitle">Xem thông tin chi tiết các mặt hàng và giao nhận của đơn hàng.</p>
+        </div>
+
+        <a asp-area="Admin" asp-controller="Order" asp-action="Index" class="modern-btn modern-btn-secondary">
+            <i class="fa-solid fa-arrow-left me-1"></i>Quay lại
+        </a>
+    </div>
+
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show mb-4 rounded-3 shadow-sm" role="alert">
+            <i class="fa-solid fa-triangle-exclamation me-2"></i>@TempData["ErrorMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show mb-4 rounded-3 shadow-sm" role="alert">
+            <i class="fa-solid fa-circle-check me-2"></i>@TempData["SuccessMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+
+    <div class="order-detail-grid">
+        <!-- Thông tin đơn hàng -->
+        <div class="order-summary-card">
+            <h5 class="fw-bold mb-4 pb-2 border-bottom">
+                <i class="fa-solid fa-circle-info text-primary me-2"></i>Thông tin đơn hàng
+            </h5>
+            <ul class="list-unstyled mb-0 lh-lg">
+                <li class="d-flex justify-content-between mb-2">
+                    <span class="text-muted">Mã đơn hàng:</span>
+                    <span class="fw-bold">#@Model.Id</span>
+                </li>
+                <li class="d-flex justify-content-between mb-2">
+                    <span class="text-muted">Ngày đặt hàng:</span>
+                    <span>@Model.OrderDate.ToString("dd/MM/yyyy HH:mm")</span>
+                </li>
+                <li class="d-flex justify-content-between mb-2">
+                    <span class="text-muted">Trạng thái:</span>
+                    <span>
+                        @if (status == "Pending")
+                        {
+                            <span class="badge bg-warning text-dark px-3 py-1 rounded-pill">Chờ xử lý</span>
+                        }
+                        else if (status == "Confirmed")
+                        {
+                            <span class="badge bg-info text-white px-3 py-1 rounded-pill">Đã chấp nhận</span>
+                        }
+                        else if (status == "Shipping")
+                        {
+                            <span class="badge bg-primary text-white px-3 py-1 rounded-pill">Đang giao hàng</span>
+                        }
+                        else if (status == "Delivered")
+                        {
+                            <span class="badge bg-success text-white px-3 py-1 rounded-pill">Đã giao hàng</span>
+                        }
+                        else if (status == "Cancelled")
+                        {
+                            <span class="badge bg-danger text-white px-3 py-1 rounded-pill">Đã hủy</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-secondary text-white px-3 py-1 rounded-pill">@status</span>
+                        }
+                    </span>
+                </li>
+                <li class="d-flex justify-content-between">
+                    <span class="text-muted">Tổng tiền:</span>
+                    <span class="fw-bold text-danger fs-5">@Model.TotalPrice.ToString("N0") đ</span>
+                </li>
+            </ul>
+        </div>
+
+        <!-- Thông tin khách hàng -->
+        <div class="customer-info-card">
+            <h5 class="fw-bold mb-4 pb-2 border-bottom">
+                <i class="fa-solid fa-user text-primary me-2"></i>Thông tin khách hàng
+            </h5>
+            <div class="customer-info-grid">
+                <div class="customer-info-item">
+                    <span class="customer-info-label">Tên người nhận</span>
+                    <div class="customer-info-value">
+                        @(string.IsNullOrWhiteSpace(Model.CustomerName) ? "Chưa có thông tin" : Model.CustomerName)
+                    </div>
+                </div>
+
+                <div class="customer-info-item">
+                    <span class="customer-info-label">Email</span>
+                    <div class="customer-info-value">
+                        @(string.IsNullOrWhiteSpace(Model.CustomerEmail) ? "Chưa có thông tin" : Model.CustomerEmail)
+                    </div>
+                </div>
+
+                <div class="customer-info-item">
+                    <span class="customer-info-label">Số điện thoại</span>
+                    <div class="customer-info-value">
+                        @(string.IsNullOrWhiteSpace(Model.CustomerPhone) ? "Chưa có thông tin" : Model.CustomerPhone)
+                    </div>
+                </div>
+
+                <div class="customer-info-item">
+                    <span class="customer-info-label">Địa chỉ nhận hàng</span>
+                    <div class="customer-info-value">
+                        @(string.IsNullOrWhiteSpace(Model.ShippingAddress) ? "Chưa có thông tin" : Model.ShippingAddress)
+                    </div>
+                </div>
+
+                <div class="customer-info-item customer-info-full">
+                    <span class="customer-info-label">Ghi chú từ khách hàng</span>
+                    <div class="customer-info-value fw-normal text-secondary font-italic">
+                        @(string.IsNullOrWhiteSpace(Model.Notes) ? "Không có ghi chú" : Model.Notes)
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Danh sách sản phẩm mua -->
+    <div class="modern-table-wrapper mt-4">
+        <div class="card-body p-0">
+            <div class="p-4 bg-light border-bottom">
+                <h5 class="fw-bold mb-0">Danh sách sản phẩm đã đặt</h5>
+            </div>
+            <div class="table-responsive modern-table-wrap">
+                <table class="modern-table mb-0">
+                    <thead>
+                        <tr>
+                            <th style="width: 80px;">Hình ảnh</th>
+                            <th>Sản phẩm</th>
+                            <th class="text-end" style="width: 150px;">Đơn giá</th>
+                            <th class="text-center" style="width: 120px;">Số lượng</th>
+                            <th class="text-end" style="width: 180px;">Thành tiền</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (Model.OrderDetails != null)
+                        {
+                            foreach (var detail in Model.OrderDetails)
+                            {
+                                var subtotal = detail.Price * detail.Quantity;
+                                <tr>
+                                    <td>
+                                        <img src="@(string.IsNullOrEmpty(detail.Product?.ImageUrl) ? "/images/placeholder.jpg" : detail.Product.ImageUrl)" 
+                                             alt="@detail.Product?.Name" 
+                                             style="width: 50px; height: 50px; object-fit: contain;" 
+                                             class="rounded border bg-white" />
+                                    </td>
+                                    <td>
+                                        <div class="fw-semibold">@(detail.Product?.Name ?? "Sản phẩm không tồn tại")</div>
+                                        <small class="text-muted">Mã SP: #@detail.ProductId</small>
+                                    </td>
+                                    <td class="text-end fw-semibold">@detail.Price.ToString("N0") đ</td>
+                                    <td class="text-center">@detail.Quantity</td>
+                                    <td class="text-end fw-bold text-danger">@subtotal.ToString("N0") đ</td>
+                                </tr>
+                            }
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Khu vực hành động (Action Panel) -->
+    <div class="order-workflow-card mt-4">
+        <h5 class="fw-bold mb-3">Xử lý đơn hàng</h5>
+
+        <div class="order-workflow-actions">
+            @if (status == "Pending")
+            {
+                <form asp-area="Admin" asp-controller="Order" asp-action="Accept" asp-route-id="@Model.Id" method="post" class="m-0">
+                    @Html.AntiForgeryToken()
+                    <button type="submit" class="modern-btn modern-btn-success">
+                        <i class="fa-solid fa-check me-1"></i>Chấp nhận đơn hàng
+                    </button>
+                </form>
+
+                <form asp-area="Admin" asp-controller="Order" asp-action="Cancel" asp-route-id="@Model.Id" method="post" class="m-0">
+                    @Html.AntiForgeryToken()
+                    <button type="submit" class="modern-btn modern-btn-danger"
+                            onclick="return confirm('Bạn có chắc chắn muốn hủy đơn hàng này không?')">
+                        <i class="fa-solid fa-ban me-1"></i>Hủy đơn hàng
+                    </button>
+                </form>
+            }
+            else if (status == "Confirmed")
+            {
+                <form asp-area="Admin" asp-controller="Order" asp-action="StartShipping" asp-route-id="@Model.Id" method="post" class="m-0">
+                    @Html.AntiForgeryToken()
+                    <button type="submit" class="modern-btn modern-btn-primary">
+                        <i class="fa-solid fa-truck-fast me-1"></i>Giao hàng
+                    </button>
+                </form>
+
+                <form asp-area="Admin" asp-controller="Order" asp-action="Cancel" asp-route-id="@Model.Id" method="post" class="m-0">
+                    @Html.AntiForgeryToken()
+                    <button type="submit" class="modern-btn modern-btn-danger"
+                            onclick="return confirm('Bạn có chắc chắn muốn hủy đơn hàng này không?')">
+                        <i class="fa-solid fa-ban me-1"></i>Hủy đơn hàng
+                    </button>
+                </form>
+            }
+            else if (status == "Shipping")
+            {
+                <form asp-area="Admin" asp-controller="Order" asp-action="MarkAsDelivered" asp-route-id="@Model.Id" method="post" class="m-0">
+                    @Html.AntiForgeryToken()
+                    <button type="submit" class="modern-btn modern-btn-success">
+                        <i class="fa-solid fa-circle-check me-1"></i>Đã giao hàng
+                    </button>
+                </form>
+            }
+            else
+            {
+                <span class="text-muted">Đơn hàng hiện không có thao tác xử lý.</span>
+            }
+
+            <a asp-area="Admin" asp-controller="Order" asp-action="Index" class="modern-btn modern-btn-secondary">
+                <i class="fa-solid fa-rotate-left me-1"></i>Quay lại danh sách
+            </a>
+        </div>
+    </div>
+</div>

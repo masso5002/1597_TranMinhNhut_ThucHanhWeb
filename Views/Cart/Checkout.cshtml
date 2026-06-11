@@ -1,112 +1,86 @@
-﻿@model WebBanHang.Models.CheckoutViewModel
-
+@model WebBanHang.Models.CheckoutViewModel
 @{
     ViewData["Title"] = "Thanh toán";
 }
 
-<div class="container py-5">
-    <h3 class="fw-bold mb-4" style="color: #199cff;">
-        <i class="fa-solid fa-credit-card me-2"></i>Thanh toán
-    </h3>
+<div class="detail-container py-4 fade-in">
+    <h3 class="fw-bold mb-4">Thanh toán đơn hàng</h3>
 
     <div class="row g-4">
         <div class="col-lg-7">
-            <div class="card border-0 shadow-sm rounded-4">
-                <div class="card-body p-4">
-                    <h5 class="fw-bold mb-4 border-bottom pb-3">
-                        Thông tin giao hàng
-                    </h5>
-
-                    <form asp-controller="Cart" asp-action="Complete" method="post">
+            <div class="form-card">
+                <div class="card-body p-0">
+                    <h5 class="fw-bold mb-4">Thông tin giao hàng</h5>
+                    <form asp-controller="Cart" asp-action="Checkout" method="post">
                         @Html.AntiForgeryToken()
 
-                        <input type="hidden" asp-for="CartJson" />
+                        <div asp-validation-summary="ModelOnly" class="text-danger mb-3 small"></div>
 
                         <div class="mb-3">
-                            <label asp-for="CustomerName" class="form-label fw-semibold">
-                                Họ tên người nhận
-                            </label>
-                            <input asp-for="CustomerName"
-                                   class="form-control"
-                                   placeholder="Nhập họ tên người nhận..."
-                                   required />
+                            <label asp-for="CustomerName" class="form-label fw-semibold">Họ tên người nhận</label>
+                            <input asp-for="CustomerName" class="form-control" placeholder="Nhập họ và tên" />
+                            <span asp-validation-for="CustomerName" class="text-danger small"></span>
+                        </div>
+
+                        <div class="row g-3">
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="CustomerEmail" class="form-label fw-semibold">Địa chỉ Email</label>
+                                <input asp-for="CustomerEmail" class="form-control" placeholder="example@domain.com" />
+                                <span asp-validation-for="CustomerEmail" class="text-danger small"></span>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="CustomerPhone" class="form-label fw-semibold">Số điện thoại</label>
+                                <input asp-for="CustomerPhone" class="form-control" placeholder="Nhập số điện thoại" />
+                                <span asp-validation-for="CustomerPhone" class="text-danger small"></span>
+                            </div>
                         </div>
 
                         <div class="mb-3">
-                            <label asp-for="CustomerPhone" class="form-label fw-semibold">
-                                Số điện thoại
-                            </label>
-                            <input asp-for="CustomerPhone"
-                                   class="form-control"
-                                   placeholder="Nhập số điện thoại..."
-                                   required />
+                            <label asp-for="ShippingAddress" class="form-label fw-semibold">Địa chỉ giao hàng</label>
+                            <textarea asp-for="ShippingAddress" class="form-control" rows="3" placeholder="Nhập số nhà, tên đường, phường/xã, quận/huyện, tỉnh/thành phố..."></textarea>
+                            <span asp-validation-for="ShippingAddress" class="text-danger small"></span>
                         </div>
 
-                        <div class="mb-4">
-                            <label asp-for="CustomerAddress" class="form-label fw-semibold">
-                                Địa chỉ giao hàng
-                            </label>
-                            <textarea asp-for="CustomerAddress"
-                                      class="form-control"
-                                      rows="4"
-                                      placeholder="Nhập địa chỉ giao hàng..."
-                                      required></textarea>
+                        <div class="mb-3">
+                            <label asp-for="Notes" class="form-label fw-semibold">Ghi chú giao hàng (Tùy chọn)</label>
+                            <textarea asp-for="Notes" class="form-control" rows="2" placeholder="Ví dụ: Giao giờ hành chính, gọi điện trước khi giao..."></textarea>
+                            <span asp-validation-for="Notes" class="text-danger small"></span>
                         </div>
 
-                        <button type="submit"
-                                class="btn text-white fw-bold px-4 py-2"
-                                style="background-color: #04AA6D;">
-                            <i class="fa-solid fa-check me-1"></i>
-                            XÁC NHẬN ĐẶT HÀNG
+                        <button type="submit" class="modern-btn modern-btn-primary fw-bold px-4 py-2 mt-2">
+                            <i class="fa-solid fa-lock me-1"></i> Xác nhận đặt hàng
                         </button>
-
-                        <a asp-controller="Cart"
-                           asp-action="Index"
-                           class="btn btn-outline-secondary px-4 py-2 ms-2">
-                            Quay lại giỏ hàng
-                        </a>
                     </form>
                 </div>
             </div>
         </div>
 
         <div class="col-lg-5">
-            <div class="card border-0 shadow-sm rounded-4">
+            <div class="modern-card">
                 <div class="card-body p-4">
-                    <h5 class="fw-bold mb-4 border-bottom pb-3">
-                        Đơn hàng của bạn
-                    </h5>
-
-                    @foreach (var item in Model.Items)
-                    {
-                        <div class="d-flex align-items-center border-bottom py-3">
-                            <div class="me-3 border rounded-3 d-flex align-items-center justify-content-center"
-                                 style="width: 70px; height: 70px; overflow: hidden;">
-                                <img src="@item.Img"
-                                     alt="@item.Name"
-                                     class="img-fluid"
-                                     style="max-width: 100%; max-height: 100%; object-fit: contain;" />
-                            </div>
-
-                            <div class="flex-grow-1">
-                                <div class="fw-bold">@item.Name</div>
-                                <div class="text-muted">Số lượng: @item.Qty</div>
-                            </div>
-
-                            <div class="fw-bold text-end" style="color: #04AA6D;">
-                                @((item.PriceNum * item.Qty).ToString("N0"))đ
-                            </div>
-                        </div>
-                    }
-
-                    <div class="d-flex justify-content-between align-items-center mt-4">
-                        <h5 class="fw-bold mb-0">Tổng tiền:</h5>
-                        <h4 class="fw-bold mb-0" style="color: #04AA6D;">
-                            @Model.Total.ToString("N0")đ
-                        </h4>
+                    <h5 class="fw-bold mb-4">Sản phẩm trong đơn</h5>
+                    <ul class="list-group list-group-flush mb-3">
+                        @foreach(var item in Model.Items)
+                        {
+                            <li class="list-group-item d-flex justify-content-between lh-sm px-0">
+                                <div>
+                                    <h6 class="my-0">@item.Name</h6>
+                                    <small class="text-muted">SL: @item.Qty x @item.PriceNum.ToString("N0") đ</small>
+                                </div>
+                                <span class="text-muted">@((item.PriceNum * item.Qty).ToString("N0")) đ</span>
+                            </li>
+                        }
+                    </ul>
+                    <div class="d-flex justify-content-between border-top pt-3">
+                        <span class="fw-bold">Tổng cộng (VNĐ)</span>
+                        <strong class="text-danger fs-5">@Model.Total.ToString("N0") đ</strong>
                     </div>
                 </div>
             </div>
         </div>
     </div>
 </div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

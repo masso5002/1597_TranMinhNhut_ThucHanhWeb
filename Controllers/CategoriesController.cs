@@ -1,9 +1,11 @@
-﻿using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Authorization;
 using WebBanHang.Models;
 using WebBanHang.Repositories;
 
 namespace WebBanHang.Controllers
 {
+    [Authorize(Roles = "Admin")]
     public class CategoriesController : Controller
     {
         private readonly ICategoryRepository _categoryRepository;
@@ -14,6 +16,7 @@ namespace WebBanHang.Controllers
         }
 
         // GET: /Categories
+        [AllowAnonymous]
         public IActionResult Index()
         {
             var categories = _categoryRepository.GetAll();
@@ -21,6 +24,7 @@ namespace WebBanHang.Controllers
         }
 
         // GET: /Categories/Display/1
+        [AllowAnonymous]
         public IActionResult Display(int id)
         {
             var category = _categoryRepository.GetById(id);
@@ -98,8 +102,18 @@ namespace WebBanHang.Controllers
         [ValidateAntiForgeryToken]
         public IActionResult DeleteConfirmed(int id)
         {
-            _categoryRepository.Delete(id);
-            return RedirectToAction(nameof(Index));
+            try
+            {
+                _categoryRepository.Delete(id);
+                TempData["SuccessMessage"] = "Đã xóa danh mục thành công.";
+                return RedirectToAction(nameof(Index));
+            }
+            catch (Exception ex)
+            {
+                // Thông thường là do lỗi Foreign Key constraint
+                TempData["ErrorMessage"] = "Không thể xóa danh mục này vì đang có sản phẩm thuộc danh mục. Vui lòng xóa hoặc chuyển các sản phẩm trước.";
+                return RedirectToAction(nameof(Index));
+            }
         }
     }
 }

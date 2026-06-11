@@ -1,125 +1,54 @@
-﻿@model WebBanHang.Models.CheckoutViewModel
-
+@model WebBanHang.Models.Order
 @{
     ViewData["Title"] = "Đặt hàng thành công";
 }
 
-<div class="container py-5">
-    <div class="text-center mb-5">
-        <div class="bg-success text-white rounded-circle d-inline-flex align-items-center justify-content-center mb-3"
-             style="width: 70px; height: 70px;">
-            <i class="fa-solid fa-check fs-2"></i>
-        </div>
-
-        <h2 class="fw-bold text-success">Đặt hàng thành công!</h2>
-        <p class="text-muted">Cảm ơn bạn đã mua hàng tại WebTech.</p>
-    </div>
-
-    <div class="row g-4">
-        <div class="col-lg-5">
-            <div class="card border-0 shadow-sm rounded-4 h-100">
-                <div class="card-body p-4">
-                    <h5 class="fw-bold mb-4" style="color: #199cff;">
-                        <i class="fa-solid fa-user me-2"></i>Thông tin khách hàng
-                    </h5>
-
-                    <p><strong>Họ tên:</strong> @Model.CustomerName</p>
-                    <p><strong>Số điện thoại:</strong> @Model.CustomerPhone</p>
-                    <p><strong>Địa chỉ:</strong> @Model.CustomerAddress</p>
-                    <p><strong>Ngày đặt:</strong> @Model.OrderDate</p>
-                </div>
+<div class="container py-5 fade-in">
+    <div class="modern-card mx-auto" style="max-width: 650px;">
+        <div class="card-body p-5">
+            <div class="text-center mb-4">
+                <i class="fa-solid fa-circle-check text-success display-1 mb-3"></i>
+                <h2 class="fw-bold text-dark">Đặt hàng thành công!</h2>
+                <p class="text-muted">Cảm ơn bạn đã mua sắm tại WebTech. Đơn hàng của bạn đã được tiếp nhận và đang được xử lý.</p>
             </div>
-        </div>
 
-        <div class="col-lg-7">
-            <div class="card border-0 shadow-sm rounded-4 h-100">
-                <div class="card-body p-4">
-                    <h5 class="fw-bold mb-4" style="color: #199cff;">
-                        <i class="fa-solid fa-box me-2"></i>Sản phẩm đã đặt
-                    </h5>
-
-                    @foreach (var item in Model.Items)
-                    {
-                        <div class="d-flex align-items-center border-bottom py-3">
-                            <div class="me-3 border rounded-3 d-flex align-items-center justify-content-center"
-                                 style="width: 80px; height: 80px; overflow: hidden;">
-                                <img src="@item.Img"
-                                     alt="@item.Name"
-                                     class="img-fluid"
-                                     style="max-width: 100%; max-height: 100%; object-fit: contain;" />
-                            </div>
-
-                            <div class="flex-grow-1">
-                                <div class="fw-bold">@item.Name</div>
-                                <div class="text-muted">Số lượng: @item.Qty</div>
-                            </div>
-
-                            <div class="fw-bold text-end" style="color: #04AA6D;">
-                                @((item.PriceNum * item.Qty).ToString("N0"))đ
-                            </div>
-                        </div>
-                    }
-
-                    <div class="d-flex justify-content-between align-items-center mt-4">
-                        <h5 class="fw-bold mb-0">Tổng tiền:</h5>
-                        <h4 class="fw-bold mb-0" style="color: #04AA6D;">
-                            @Model.Total.ToString("N0")đ
-                        </h4>
+            <div class="border rounded-4 p-4 bg-light mb-4 text-start">
+                <h5 class="fw-bold mb-3 pb-2 border-bottom text-primary">Chi tiết hóa đơn đơn hàng</h5>
+                
+                <div class="row g-2 small">
+                    <div class="col-sm-5 text-muted">Mã đơn hàng:</div>
+                    <div class="col-sm-7 fw-bold text-dark">#@Model.Id</div>
+                    
+                    <div class="col-sm-5 text-muted">Họ tên người nhận:</div>
+                    <div class="col-sm-7 fw-semibold text-dark">@Model.CustomerName</div>
+                    
+                    <div class="col-sm-5 text-muted">Địa chỉ email:</div>
+                    <div class="col-sm-7 text-dark">@Model.CustomerEmail</div>
+                    
+                    <div class="col-sm-5 text-muted">Số điện thoại:</div>
+                    <div class="col-sm-7 text-dark">@Model.CustomerPhone</div>
+                    
+                    <div class="col-sm-5 text-muted">Địa chỉ nhận hàng:</div>
+                    <div class="col-sm-7 text-dark">@Model.ShippingAddress</div>
+                    
+                    <div class="col-sm-5 text-muted">Ghi chú giao hàng:</div>
+                    <div class="col-sm-7 text-secondary">@(string.IsNullOrEmpty(Model.Notes) ? "Không có" : Model.Notes)</div>
+                    
+                    <div class="col-sm-5 text-muted">Trạng thái đơn hàng:</div>
+                    <div class="col-sm-7">
+                        <span class="badge bg-warning text-dark rounded-pill px-3 py-1">Chờ xử lý</span>
                     </div>
+
+                    <div class="col-sm-5 text-muted">Tổng thanh toán:</div>
+                    <div class="col-sm-7 fw-bold text-danger fs-5">@Model.TotalPrice.ToString("N0") đ</div>
                 </div>
             </div>
+
+            <div class="text-center">
+                <a asp-controller="Product" asp-action="Index" class="modern-btn btn-gradient px-5 py-3 fw-bold text-uppercase rounded-pill shadow-sm">
+                    <i class="fa-solid fa-cart-shopping me-2"></i>Tiếp tục mua sắm
+                </a>
+            </div>
         </div>
-    </div>
-
-    <div class="text-center mt-5">
-        <a asp-controller="Product"
-           asp-action="Index"
-           class="btn text-white px-4 py-2"
-           style="background-color: #04AA6D;">
-            <i class="fa-solid fa-house me-1"></i>Quay về trang chủ
-        </a>
-
-        <a asp-controller="Orders"
-           asp-action="Index"
-           class="btn btn-outline-primary px-4 py-2 ms-2">
-            <i class="fa-solid fa-receipt me-1"></i>Xem đơn hàng
-        </a>
     </div>
 </div>
-
-@section Scripts {
-    <script>
-        const orderItems = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.Items));
-
-        const newOrder = {
-            id: Date.now(),
-            customerName: '@Html.Raw(System.Text.Encodings.Web.JavaScriptEncoder.Default.Encode(Model.CustomerName))',
-            customerPhone: '@Html.Raw(System.Text.Encodings.Web.JavaScriptEncoder.Default.Encode(Model.CustomerPhone))',
-            customerAddress: '@Html.Raw(System.Text.Encodings.Web.JavaScriptEncoder.Default.Encode(Model.CustomerAddress))',
-            orderDate: '@Model.OrderDate',
-            total: @Model.Total.ToString(System.Globalization.CultureInfo.InvariantCulture),
-            status: 'Chờ xác nhận',
-            cancelReason: '',
-            items: orderItems
-        };
-
-        let orders = JSON.parse(localStorage.getItem('webtech_orders')) || [];
-
-        const existedOrder = orders.find(order => order.id === newOrder.id);
-
-        if (!existedOrder) {
-            orders.unshift(newOrder);
-            localStorage.setItem('webtech_orders', JSON.stringify(orders));
-        }
-
-        localStorage.removeItem('webtech_cart');
-
-        if (typeof updateCartCount === 'function') {
-            updateCartCount();
-        }
-
-        if (typeof updateCartNoti === 'function') {
-            updateCartNoti();
-        }
-    </script>
-}

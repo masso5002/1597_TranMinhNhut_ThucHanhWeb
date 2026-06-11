@@ -1,0 +1,67 @@
+@model WebBanHang.Models.Product
+
+@{
+    ViewData["Title"] = "Chi tiết sản phẩm";
+    var imageUrl = string.IsNullOrEmpty(Model.ImageUrl) ? "/images/placeholder.jpg" : Model.ImageUrl;
+}
+
+<div class="admin-content-inner fade-in">
+    <div class="mb-4">
+        <h1 class="h3 fw-bold mb-1">
+            <i class="fa-solid fa-eye me-2 text-primary"></i>Chi tiết sản phẩm
+        </h1>
+        <p class="mb-0 opacity-75">Xem thông tin chi tiết cấu hình của sản phẩm.</p>
+    </div>
+
+    <div class="card border-0 modern-card overflow-hidden">
+        <div class="card-body p-4 p-lg-5">
+            <div class="row g-5 align-items-start">
+
+                <!-- Ảnh sản phẩm -->
+                <div class="col-lg-5">
+                    <div class="border rounded-4 bg-white d-flex align-items-center justify-content-center p-4"
+                         style="height: 360px; overflow: hidden;">
+                        <img src="@imageUrl"
+                             alt="@Model.Name"
+                             class="img-fluid"
+                             style="max-width: 100%; max-height: 100%; object-fit: contain;" />
+                    </div>
+                </div>
+
+                <!-- Thông tin sản phẩm -->
+                <div class="col-lg-7">
+                    <span class="badge text-white mb-3 bg-primary">
+                        @(Model.Category?.Name ?? "Chưa phân loại")
+                    </span>
+
+                    <h1 class="h3 fw-bold lh-base mb-3">
+                        @Model.Name
+                    </h1>
+
+                    <div class="display-6 fw-bold mb-4 text-danger">
+                        @Model.Price.ToString("N0") đ
+                    </div>
+
+                    <hr class="mb-4" />
+
+                    <div class="mb-4">
+                        <h5 class="fw-bold mb-2">Mô tả sản phẩm</h5>
+                        <p class="text-secondary" style="line-height: 1.7; text-align: justify;">
+                            @Model.Description
+                        </p>
+                    </div>
+
+                    <div class="d-flex flex-wrap gap-2 mt-4">
+                        <a asp-area="Admin" asp-controller="Product" asp-action="Edit" asp-route-id="@Model.Id" class="modern-btn modern-btn-primary">
+                            <i class="fa-solid fa-pen-to-square me-1"></i>Sửa sản phẩm
+                        </a>
+
+                        <a asp-area="Admin" asp-controller="Product" asp-action="Index" class="modern-btn modern-btn-secondary">
+                            <i class="fa-solid fa-arrow-left me-1"></i>Quay lại danh sách
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

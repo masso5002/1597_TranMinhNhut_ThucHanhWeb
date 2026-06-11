@@ -1,0 +1,103 @@
+@model IEnumerable<WebBanHang.Models.Product>
+
+@{
+    ViewData["Title"] = "Quản lý sản phẩm";
+}
+
+<div class="admin-wide-content fade-in">
+    <div class="admin-page-header">
+        <div class="admin-page-heading">
+            <h1 class="admin-page-title">
+                <i class="fa-solid fa-box text-primary me-2"></i>Quản lý sản phẩm
+            </h1>
+            <p class="admin-page-subtitle">Thêm, sửa, xóa và theo dõi danh sách sản phẩm.</p>
+        </div>
+
+        <a asp-area="Admin"
+           asp-controller="Product"
+           asp-action="Create"
+           class="modern-btn modern-btn-primary admin-create-btn">
+            <i class="fa-solid fa-plus me-2"></i>Thêm sản phẩm
+        </a>
+    </div>
+
+    <div class="admin-table-card">
+        <div class="table-responsive admin-table-scroll">
+            <table class="table admin-table product-admin-table">
+                <colgroup>
+                    <col class="col-id" />
+                    <col class="col-image" />
+                    <col class="col-name" />
+                    <col class="col-price" />
+                    <col class="col-category" />
+                    <col class="col-actions" />
+                </colgroup>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Hình ảnh</th>
+                        <th>Tên sản phẩm</th>
+                        <th>Giá bán</th>
+                        <th>Danh mục</th>
+                        <th class="text-end">Thao tác</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td class="fw-bold text-primary">#@item.Id</td>
+                            <td>
+                                @{
+                                    var imageUrl = string.IsNullOrWhiteSpace(item.ImageUrl)
+                                        ? "/images/placeholder-product.png"
+                                        : item.ImageUrl;
+                                }
+                                <img src="@imageUrl"
+                                     alt="@item.Name"
+                                     class="admin-product-thumb"
+                                     onerror="this.onerror=null;this.src='/images/placeholder-product.png';" />
+                            </td>
+                            <td class="fw-semibold">@item.Name</td>
+                            <td class="product-price-cell">
+                                @item.Price.ToString("N0") đ
+                            </td>
+                            <td>
+                                <span class="modern-badge badge-primary">
+                                    @(item.Category?.Name ?? "Chưa phân loại")
+                                </span>
+                            </td>
+                            <td class="product-actions-cell">
+                                <div class="admin-row-actions">
+                                    <a asp-area="Admin" asp-controller="Product" asp-action="Details" asp-route-id="@item.Id"
+                                       class="modern-btn modern-btn-secondary btn-sm">
+                                        <i class="fa-solid fa-eye me-1"></i>Chi tiết
+                                    </a>
+
+                                    <a asp-area="Admin" asp-controller="Product" asp-action="Edit" asp-route-id="@item.Id"
+                                       class="modern-btn modern-btn-warning btn-sm">
+                                        <i class="fa-solid fa-pen-to-square me-1"></i>Sửa
+                                    </a>
+
+                                    <a asp-area="Admin" asp-controller="Product" asp-action="Delete" asp-route-id="@item.Id"
+                                       class="modern-btn modern-btn-danger btn-sm">
+                                        <i class="fa-solid fa-trash me-1"></i>Xóa
+                                    </a>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                    @if (!Model.Any())
+                    {
+                        <tr>
+                            <td colspan="6" class="text-center text-muted py-5">
+                                <i class="fa-solid fa-box-open display-5 d-block mb-3"></i>
+                                Chưa có sản phẩm nào được tạo.
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

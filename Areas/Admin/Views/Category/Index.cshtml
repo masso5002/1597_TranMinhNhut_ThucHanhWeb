@@ -1,0 +1,79 @@
+@model IEnumerable<WebBanHang.Models.Category>
+
+@{
+    ViewData["Title"] = "Quản lý danh mục";
+}
+
+<div class="admin-wide-content fade-in">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h1 class="h3 fw-bold mb-1">
+                <i class="fa-solid fa-layer-group me-2 text-primary"></i>Quản lý danh mục
+            </h1>
+            <p class="mb-0 opacity-75">Thêm, sửa, xóa các danh mục sản phẩm của cửa hàng.</p>
+        </div>
+        <a asp-area="Admin" asp-controller="Category" asp-action="Create" class="modern-btn modern-btn-primary">
+            <i class="fa-solid fa-plus me-1"></i> Thêm danh mục mới
+        </a>
+    </div>
+
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show mb-4 rounded-3 shadow-sm" role="alert">
+            <i class="fa-solid fa-triangle-exclamation me-2"></i>@TempData["ErrorMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show mb-4 rounded-3 shadow-sm" role="alert">
+            <i class="fa-solid fa-circle-check me-2"></i>@TempData["SuccessMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+
+    <div class="modern-table-wrapper">
+        <div class="card-body p-0">
+            <div class="table-responsive modern-table-wrap">
+                <table class="modern-table">
+                    <thead>
+                        <tr>
+                            <th style="width: 120px;">ID</th>
+                            <th>Tên danh mục</th>
+                            <th class="text-end" style="width: 240px;">Thao tác</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                <td class="fw-bold text-primary">#@item.Id</td>
+                                <td class="fw-semibold">@item.Name</td>
+                                <td class="text-end">
+                                    <div class="d-flex justify-content-end gap-2">
+                                        <a asp-area="Admin" asp-controller="Category" asp-action="Edit" asp-route-id="@item.Id" class="modern-btn modern-btn-secondary">
+                                            <i class="fa-solid fa-pen-to-square me-1"></i> Sửa
+                                        </a>
+                                        <a asp-area="Admin" asp-controller="Category" asp-action="Delete" asp-route-id="@item.Id" class="modern-btn modern-btn-danger">
+                                            <i class="fa-solid fa-trash-can me-1"></i> Xóa
+                                        </a>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                        @if (!Model.Any())
+                        {
+                            <tr>
+                                <td colspan="3" class="text-center text-muted py-5">
+                                    <i class="fa-solid fa-folder-open display-5 d-block mb-3"></i>
+                                    Chưa có danh mục nào được tạo.
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,61 @@
+@model WebBanHang.Models.Product
+
+@{
+    ViewData["Title"] = "Xóa sản phẩm";
+}
+
+<div class="admin-content-inner fade-in">
+    <div class="form-card overflow-hidden">
+        <div class="card-header bg-danger text-white p-4" style="margin: -2rem -2rem 2rem -2rem; border-radius: var(--radius-lg) var(--radius-lg) 0 0;">
+            <h1 class="h3 fw-bold mb-1">
+                <i class="fa-solid fa-triangle-exclamation me-2"></i>Xác nhận xóa sản phẩm
+            </h1>
+            <p class="mb-0 opacity-75">Hành động này sẽ xóa sản phẩm vĩnh viễn khỏi hệ thống.</p>
+        </div>
+
+        <div class="card-body p-0">
+            <div class="alert alert-warning d-flex align-items-start gap-2" role="alert">
+                <i class="fa-solid fa-circle-exclamation mt-1"></i>
+                <div>Bạn có chắc chắn muốn xóa sản phẩm này không? Hành động này không thể hoàn tác.</div>
+            </div>
+
+            <div class="row g-4 align-items-center">
+                <div class="col-md-4 text-center">
+                    <div class="ratio ratio-4x3 bg-light rounded-4 border overflow-hidden">
+                        <img src="@(string.IsNullOrEmpty(Model.ImageUrl) ? "/images/placeholder.jpg" : Model.ImageUrl)"
+                             class="w-100 h-100 object-fit-contain p-3"
+                             alt="@Model.Name" />
+                    </div>
+                </div>
+
+                <div class="col-md-8">
+                    <h4 class="fw-bold">@Model.Name</h4>
+
+                    <p class="price-highlight fs-4 mb-2">
+                        @Model.Price.ToString("N0") đ
+                    </p>
+
+                    <p class="text-muted">@Model.Description</p>
+
+                    <p class="mb-0">
+                        <span class="modern-badge badge-primary">
+                            @(Model.Category?.Name ?? "Chưa phân loại")
+                        </span>
+                    </p>
+                </div>
+            </div>
+
+            <form asp-area="Admin" asp-controller="Product" asp-action="Delete" asp-route-id="@Model.Id" method="post" class="d-flex flex-wrap gap-2 mt-4">
+                @Html.AntiForgeryToken()
+
+                <button type="submit" class="modern-btn modern-btn-danger px-4">
+                    <i class="fa-solid fa-trash-can me-1"></i> Xóa sản phẩm
+                </button>
+
+                <a asp-area="Admin" asp-controller="Product" asp-action="Index" class="modern-btn modern-btn-secondary px-4">
+                    <i class="fa-solid fa-arrow-left me-1"></i> Quay lại
+                </a>
+            </form>
+        </div>
+    </div>
+</div>

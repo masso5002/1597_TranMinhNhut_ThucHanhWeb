@@ -6,7 +6,7 @@
     var categoryName = Model.Category?.Name ?? "Chưa phân loại";
 }
 
-<div class="container py-4">
+<div class="detail-container py-4">
     <nav aria-label="breadcrumb" class="mb-4">
         <ol class="breadcrumb bg-white p-3 rounded-3 shadow-sm mb-0">
             <li class="breadcrumb-item">
@@ -25,14 +25,14 @@
         </ol>
     </nav>
 
-    <div class="card border-0 shadow-sm rounded-4 overflow-hidden bg-white">
+    <div class="card border-0 modern-card overflow-hidden">
         <div class="card-body p-4 p-lg-5">
             <div class="row g-5 align-items-start">
 
                 <!-- Ảnh sản phẩm -->
                 <div class="col-lg-5">
                     <div class="border rounded-4 bg-white d-flex align-items-center justify-content-center p-4"
-                         style="height: 460px; overflow: hidden;">
+                         style="aspect-ratio: 1/1; overflow: hidden;">
                         <img src="@imageUrl"
                              alt="@Model.Name"
                              class="img-fluid"
@@ -70,34 +70,28 @@
 
                     <div class="row g-3 mb-3">
                         <div class="col-md-6">
-                            <button onclick="buyOnlyThis()"
-                                    class="btn btn-danger w-100 py-3 fw-bold">
+                            <a asp-controller="Cart" asp-action="AddToCart" asp-route-productId="@Model.Id"
+                               class="modern-btn btn-gradient w-100 py-3 fw-bold rounded-pill text-center d-block">
                                 MUA NGAY
                                 <br />
                                 <small class="fw-normal">Giao tận nhà hoặc nhận tại shop</small>
-                            </button>
+                            </a>
                         </div>
 
                         <div class="col-md-6">
-                            <button onclick="addToCart()"
-                                    class="btn btn-outline-primary w-100 py-3 fw-bold">
+                            <a asp-controller="Cart" asp-action="AddToCart" asp-route-productId="@Model.Id"
+                               class="modern-btn modern-btn-secondary w-100 py-3 fw-bold rounded-pill text-center d-block">
                                 <i class="fa-solid fa-cart-plus me-2"></i>
                                 THÊM VÀO GIỎ
-                            </button>
+                            </a>
                         </div>
                     </div>
 
                     <div class="d-flex flex-wrap gap-2">
-                        <a asp-controller="Product"
-                           asp-action="Update"
-                           asp-route-id="@Model.Id"
-                           class="btn btn-outline-primary">
-                            <i class="fa-solid fa-pen-to-square me-1"></i>Sửa sản phẩm
-                        </a>
 
                         <a asp-controller="Product"
                            asp-action="Index"
-                           class="btn btn-outline-secondary">
+                           class="modern-btn modern-btn-secondary">
                             <i class="fa-solid fa-arrow-left me-1"></i>Tiếp tục mua sắm
                         </a>
                     </div>
@@ -171,61 +165,4 @@
         </div>
     </div>
 </div>
-
-@section Scripts {
-    <script>
-        const productData = {
-            id: '@Model.Id',
-            name: '@Html.Raw(System.Text.Encodings.Web.JavaScriptEncoder.Default.Encode(Model.Name))',
-            priceNum: @Model.Price.ToString(System.Globalization.CultureInfo.InvariantCulture),
-            priceText: '@Model.Price.ToString("N0")đ',
-            img: '@imageUrl'
-        };
-
-        function addToCart() {
-            let cart = JSON.parse(localStorage.getItem('webtech_cart')) || [];
-            let existingItem = cart.find(item => item.id === productData.id);
-
-            if (existingItem) {
-                existingItem.qty += 1;
-            } else {
-                cart.push({
-                    id: productData.id,
-                    name: productData.name,
-                    priceNum: productData.priceNum,
-                    priceText: productData.priceText,
-                    img: productData.img,
-                    qty: 1
-                });
-            }
-
-            localStorage.setItem('webtech_cart', JSON.stringify(cart));
-            updateCartCount();
-
-            if (typeof updateCartNoti === 'function') {
-                updateCartNoti();
-            }
-
-            const myModal = new bootstrap.Modal(document.getElementById('successCartModal'));
-            myModal.show();
-
-            setTimeout(() => {
-                myModal.hide();
-            }, 1500);
-        }
-
-        function buyOnlyThis() {
-            const newCart = [{
-                id: productData.id,
-                name: productData.name,
-                priceNum: productData.priceNum,
-                priceText: productData.priceText,
-                img: productData.img,
-                qty: 1
-            }];
-
-            localStorage.setItem('webtech_cart', JSON.stringify(newCart));
-            window.location.href = '@Url.Action("Index", "Cart")';
-        }
-    </script>
-}
+

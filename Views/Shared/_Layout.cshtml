@@ -1,287 +1,159 @@
-@{
-    var currentController = ViewContext.RouteData.Values["controller"]?.ToString();
-}
-
 <!DOCTYPE html>
 <html lang="vi">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-
-    <title>@ViewData["Title"] - WebTech</title>
-
-    <!-- Bootstrap local -->
+    <title>@ViewData["Title"] - WebBanHang</title>
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Segoe+UI:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Bootstrap CSS -->
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
-
-    <!-- Font Awesome CDN -->
-    <link rel="stylesheet"
-          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
-
-    <!-- Site CSS -->
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <!-- Custom CSS -->
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
 </head>
 
 <body>
-    <nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow-sm sticky-top">
-        <div class="container">
-            <a class="navbar-brand fw-bold d-flex align-items-center gap-2"
-               asp-controller="Product"
-               asp-action="Index">
-                <i class="fa-solid fa-microchip text-warning fs-3"></i>
-                <span>WebTech</span>
-            </a>
-
-            <div class="d-flex align-items-center d-lg-none">
-                <a asp-controller="Cart"
-                   asp-action="Index"
-                   class="position-relative text-white fs-4 me-3 text-decoration-none">
-                    <i class="fa-solid fa-cart-shopping"></i>
-                    <span id="mobileCartCount"
-                          class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-success">
-                        0
-                    </span>
+    <!-- Navbar -->
+    <header>
+        <nav class="navbar navbar-expand-lg app-navbar sticky-top">
+            <div class="app-container">
+                <a class="navbar-brand d-flex align-items-center gap-2" asp-controller="Product" asp-action="Index">
+                    <i class="fa-solid fa-store fs-4"></i> WebTech
                 </a>
 
-                <button class="navbar-toggler border-0"
-                        type="button"
-                        data-bs-toggle="collapse"
-                        data-bs-target="#mainMenu"
-                        aria-controls="mainMenu"
-                        aria-expanded="false"
-                        aria-label="Toggle navigation">
-                    <span class="navbar-toggler-icon"></span>
+                <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain"
+                        aria-controls="navbarMain" aria-expanded="false" aria-label="Toggle navigation">
+                    <i class="fa-solid fa-bars"></i>
                 </button>
-            </div>
 
-            <div class="collapse navbar-collapse" id="mainMenu">
-                <ul class="navbar-nav ms-auto gap-lg-2 align-items-lg-center">
-                    <li class="nav-item">
-                        <a class="nav-link px-3 rounded @(currentController == "Product" ? "active" : "")"
-                           asp-controller="Product"
-                           asp-action="Index">
-                            <i class="fa-solid fa-house me-1"></i>
-                            Trang Chủ
-                        </a>
-                    </li>
+                <div class="collapse navbar-collapse" id="navbarMain">
+                    <ul class="navbar-nav me-auto mb-2 mb-lg-0 gap-1">
+                        <li class="nav-item">
+                            <a class="nav-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "Product" ? "active" : "")" 
+                               asp-controller="Product" asp-action="Index">Sản phẩm</a>
+                        </li>
 
-                    <li class="nav-item dropdown">
-                        <a class="nav-link dropdown-toggle px-3 rounded @(currentController == "Categories" || currentController == "Cart" ? "active" : "")"
-                           href="#"
-                           role="button"
-                           data-bs-toggle="dropdown"
-                           aria-expanded="false">
-                            <i class="fa-solid fa-gears me-1"></i>
-                            Quản Lý
-                        </a>
-
-                        <ul class="dropdown-menu dropdown-menu-end shadow border-0">
-                            <li>
-                                <a class="dropdown-item"
-                                   asp-controller="Product"
-                                   asp-action="Index">
-                                    <i class="fa-solid fa-box me-2 text-primary"></i>
-                                    Sản phẩm
-                                </a>
+                        @if (User.Identity?.IsAuthenticated == true)
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "Orders" ? "active" : "")" 
+                                   asp-controller="Orders" asp-action="Index">Đơn hàng của tôi</a>
                             </li>
 
-                            <li>
-                                <a class="dropdown-item"
-                                   asp-controller="Categories"
-                                   asp-action="Index">
-                                    <i class="fa-solid fa-layer-group me-2 text-primary"></i>
-                                    Danh mục
-                                </a>
-                            </li>
+                            @if (User.IsInRole("Admin"))
+                            {
+                                <li class="nav-item ms-lg-2">
+                                    <a class="nav-link text-danger fw-bold" asp-area="Admin" asp-controller="Dashboard" asp-action="Index">
+                                        <i class="fa-solid fa-shield-halved me-1"></i> Admin Panel
+                                    </a>
+                                </li>
+                            }
+                        }
+                    </ul>
 
-                            <li>
-                                <a class="dropdown-item"
-                                   asp-controller="Orders"
-                                   asp-action="Index">
-                                    <i class="fa-solid fa-receipt me-2 text-success"></i>
-                                    Đơn hàng
-                                </a>
-                            </li>
-                        </ul>
-                    </li>
-
-                    <li class="nav-item">
-                        <a class="nav-link px-3 rounded"
-                           href="#"
-                           data-bs-toggle="modal"
-                           data-bs-target="#comingSoonModal">
-                            <i class="fa-solid fa-fire me-1 text-warning"></i>
-                            Khuyến Mãi
-                        </a>
-                    </li>
-
-                    <li class="nav-item">
-                        <a class="nav-link px-3 rounded"
-                           href="#"
-                           data-bs-toggle="modal"
-                           data-bs-target="#comingSoonModal">
-                            Linh Kiện PC
-                        </a>
-                    </li>
-
-                    <li class="nav-item">
-                        <a class="nav-link px-3 rounded"
-                           href="#"
-                           data-bs-toggle="modal"
-                           data-bs-target="#comingSoonModal">
-                            Liên Hệ
-                        </a>
-                    </li>
-
-                    <li class="nav-item d-none d-lg-block ms-2">
-                        <a asp-controller="Cart"
-                           asp-action="Index"
-                           class="position-relative text-white fs-4 text-decoration-none">
-                            <i class="fa-solid fa-cart-shopping"></i>
-                            <span id="desktopCartCount"
-                                  class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-success">
-                                0
+                    <!-- Right Side (Auth & Cart) -->
+                    <div class="d-flex align-items-center gap-3">
+                        <a asp-controller="Cart" asp-action="Index" class="nav-link position-relative text-dark">
+                            <i class="fa-solid fa-cart-shopping fs-5"></i>
+                            @{
+                                var cart = Context.Session.GetObjectFromJson<List<CartItem>>("Cart");
+                                int countDesktop = cart?.Sum(c => c.Qty) ?? 0;
+                            }
+                            <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" id="desktopCartCount">
+                                @countDesktop
                             </span>
                         </a>
-                    </li>
-                </ul>
-            </div>
-        </div>
-    </nav>
 
-    <main role="main" class="min-vh-100">
+                        <partial name="_LoginPartial" />
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content fade-in">
         @RenderBody()
     </main>
 
-    <footer class="bg-dark text-light pt-5 pb-4 mt-5">
-        <div class="container">
+    <!-- Footer -->
+    <footer class="app-footer pt-5 pb-4">
+        <div class="app-container">
             <div class="row g-4">
-                <div class="col-md-6">
-                    <h5 class="text-uppercase mb-4 fw-bold text-warning">
-                        WebTech Shop
-                    </h5>
-
-                    <p class="text-secondary mb-0">
-                        Hệ thống bán lẻ thiết bị mạng, máy tính, linh kiện PC và thiết bị văn phòng chuyên nghiệp hàng đầu.
+                <!-- Brand Info -->
+                <div class="col-12 col-lg-4 pe-lg-5">
+                    <h4 class="text-white fw-bold d-flex align-items-center gap-2 mb-3">
+                        <i class="fa-solid fa-store"></i> WebTech
+                    </h4>
+                    <p class="text-muted mb-4">
+                        Nền tảng mua sắm trực tuyến hàng đầu cung cấp các sản phẩm công nghệ tiên tiến nhất với giá cả cạnh tranh.
                     </p>
+                    <div class="d-flex gap-3">
+                        <a href="#" class="footer-social-icon"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#" class="footer-social-icon"><i class="fa-brands fa-twitter"></i></a>
+                        <a href="#" class="footer-social-icon"><i class="fa-brands fa-instagram"></i></a>
+                    </div>
                 </div>
 
-                <div class="col-md-6">
-                    <h5 class="text-uppercase mb-4 fw-bold text-warning">
-                        Kết nối với chúng tôi
-                    </h5>
+                <!-- Quick Links -->
+                <div class="col-12 col-sm-6 col-lg-3">
+                    <h5>Liên kết nhanh</h5>
+                    <ul class="list-unstyled d-flex flex-column gap-2 mb-0">
+                        <li><a href="/" class="text-decoration-none">Về trang chủ</a></li>
+                        <li><a asp-controller="Product" asp-action="Index" class="text-decoration-none">Sản phẩm</a></li>
+                        <li><a asp-controller="Cart" asp-action="Index" class="text-decoration-none">Giỏ hàng</a></li>
+                        <li><a href="#" class="text-decoration-none">Tuyển dụng</a></li>
+                    </ul>
+                </div>
 
-                    <div class="d-flex gap-2 mb-3">
-                        <a href="#"
-                           data-bs-toggle="modal"
-                           data-bs-target="#comingSoonModal"
-                           class="btn btn-outline-light btn-sm rounded-circle">
-                            <i class="fa-brands fa-facebook-f"></i>
-                        </a>
+                <!-- Support -->
+                <div class="col-12 col-sm-6 col-lg-2">
+                    <h5>Hỗ trợ</h5>
+                    <ul class="list-unstyled d-flex flex-column gap-2 mb-0">
+                        <li><a href="#" class="text-decoration-none">Chính sách bảo hành</a></li>
+                        <li><a href="#" class="text-decoration-none">Chính sách đổi trả</a></li>
+                        <li><a href="#" class="text-decoration-none">Hướng dẫn mua hàng</a></li>
+                        <li><a href="#" class="text-decoration-none">Liên hệ</a></li>
+                    </ul>
+                </div>
 
-                        <a href="#"
-                           data-bs-toggle="modal"
-                           data-bs-target="#comingSoonModal"
-                           class="btn btn-outline-light btn-sm rounded-circle">
-                            <i class="fa-brands fa-youtube"></i>
-                        </a>
+                <!-- Contact -->
+                <div class="col-12 col-lg-3">
+                    <h5>Thông tin liên hệ</h5>
+                    <ul class="list-unstyled d-flex flex-column gap-3 mb-0">
+                        <li class="d-flex align-items-start gap-2">
+                            <i class="fa-solid fa-location-dot mt-1 text-primary"></i>
+                            <span>123 Đường Công Nghệ, Quận 1, TP. HCM</span>
+                        </li>
+                        <li class="d-flex align-items-center gap-2">
+                            <i class="fa-solid fa-phone text-primary"></i>
+                            <span>1900 6868</span>
+                        </li>
+                        <li class="d-flex align-items-center gap-2">
+                            <i class="fa-solid fa-envelope text-primary"></i>
+                            <span>support@webtech.vn</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
 
-                        <a href="#"
-                           data-bs-toggle="modal"
-                           data-bs-target="#comingSoonModal"
-                           class="btn btn-outline-light btn-sm rounded-circle">
-                            <i class="fa-brands fa-twitter"></i>
-                        </a>
-                    </div>
-
-                    <p class="text-secondary mb-0">
-                        Hotline:
-                        <strong class="text-white">1800.1234</strong>
-                    </p>
+            <hr class="mt-5 mb-4 border-secondary opacity-25">
+            
+            <div class="d-flex flex-column flex-md-row justify-content-between align-items-center text-muted small">
+                <p class="mb-0">&copy; @DateTime.Now.Year WebTech. Đã đăng ký bản quyền.</p>
+                <div class="d-flex gap-3 mt-3 mt-md-0">
+                    <a href="#" class="text-muted text-decoration-none">Điều khoản dịch vụ</a>
+                    <a href="#" class="text-muted text-decoration-none">Quyền riêng tư</a>
                 </div>
             </div>
         </div>
     </footer>
 
-    <!-- Modal đang cập nhật -->
-    <div class="modal fade"
-         id="comingSoonModal"
-         tabindex="-1"
-         aria-labelledby="comingSoonModalLabel"
-         aria-hidden="true">
-
-        <div class="modal-dialog modal-dialog-centered">
-            <div class="modal-content border-0 shadow-lg rounded-4">
-                <div class="modal-header border-bottom-0 pb-0">
-                    <button type="button"
-                            class="btn-close"
-                            data-bs-dismiss="modal"
-                            aria-label="Đóng"></button>
-                </div>
-
-                <div class="modal-body text-center pb-5 pt-0">
-                    <i class="fa-solid fa-person-digging text-warning display-3 mb-3"></i>
-
-                    <h4 class="fw-bold mb-3" id="comingSoonModalLabel">
-                        Tính năng đang cập nhật
-                    </h4>
-
-                    <p class="text-muted px-3">
-                        Tính năng này hiện đang được nâng cấp và hoàn thiện. Vui lòng quay lại sau nhé!
-                    </p>
-
-                    <button type="button"
-                            class="btn btn-primary px-4 mt-2"
-                            data-bs-dismiss="modal">
-                        Đã hiểu
-                    </button>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Bootstrap JS local -->
+    <!-- Scripts -->
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
-
-    <!-- Cart count global -->
-    <script>
-        function getWebTechCart() {
-            return JSON.parse(localStorage.getItem("webtech_cart")) || [];
-        }
-
-        function updateCartCount() {
-            const cart = getWebTechCart();
-
-            const totalQty = cart.reduce(function (sum, item) {
-                return sum + (parseInt(item.qty) || 0);
-            }, 0);
-
-            const desktopCartCount = document.getElementById("desktopCartCount");
-            const mobileCartCount = document.getElementById("mobileCartCount");
-
-            if (desktopCartCount) {
-                desktopCartCount.innerText = totalQty;
-            }
-
-            if (mobileCartCount) {
-                mobileCartCount.innerText = totalQty;
-            }
-        }
-
-        function updateCartNoti() {
-            updateCartCount();
-        }
-
-        window.updateCartCount = updateCartCount;
-        window.updateCartNoti = updateCartNoti;
-
-        document.addEventListener("DOMContentLoaded", function () {
-            updateCartCount();
-        });
-    </script>
-
-    <!-- Site JS -->
-    <script src="~/js/site.js" asp-append-version="true"></script>
-
     @await RenderSectionAsync("Scripts", required: false)
 </body>
 </html>

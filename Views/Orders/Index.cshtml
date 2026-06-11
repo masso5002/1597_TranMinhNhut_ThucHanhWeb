@@ -1,272 +1,97 @@
-﻿@{
-    ViewData["Title"] = "Quản lý đơn hàng";
+@model IEnumerable<WebBanHang.Models.Order>
+@{
+    ViewData["Title"] = "Đơn hàng của bạn";
 }
 
-<div class="container py-4">
-    <div class="d-flex justify-content-between align-items-center mb-4">
-        <h3 class="fw-bold mb-0" style="color: #199cff;">
-            <i class="fa-solid fa-receipt me-2"></i>Quản lý đơn hàng
-        </h3>
+<div class="page-container fade-in">
+    <h3 class="fw-bold mb-4">
+        <i class="fa-solid fa-box me-2 text-primary"></i>Đơn hàng của bạn
+    </h3>
 
-        <a asp-controller="Product" asp-action="Index" class="btn btn-outline-primary">
-            <i class="fa-solid fa-arrow-left me-1"></i>Quay lại sản phẩm
-        </a>
-    </div>
-
-    <div id="ordersList"></div>
-</div>
-
-<div class="modal fade" id="cancelOrderModal" tabindex="-1" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered">
-        <div class="modal-content border-0 shadow-lg rounded-4">
-            <div class="modal-header">
-                <h5 class="modal-title fw-bold">Hủy đơn hàng</h5>
-                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-            </div>
-
-            <div class="modal-body">
-                <input type="hidden" id="cancelOrderId" />
-
-                <label class="form-label fw-semibold">
-                    Lý do hủy đơn
-                </label>
-
-                <textarea id="cancelReason"
-                          class="form-control"
-                          rows="4"
-                          placeholder="Nhập lý do hủy đơn..."></textarea>
-            </div>
-
-            <div class="modal-footer">
-                <button type="button"
-                        class="btn btn-secondary"
-                        data-bs-dismiss="modal">
-                    Đóng
-                </button>
-
-                <button type="button"
-                        class="btn btn-danger"
-                        onclick="submitCancelOrder()">
-                    Xác nhận hủy
-                </button>
+    @if (!Model.Any())
+    {
+        <div class="empty-state">
+            <i class="fa-solid fa-box-open empty-state-icon"></i>
+            <h4>Chưa có đơn hàng nào</h4>
+            <a asp-controller="Product" asp-action="Index" class="modern-btn modern-btn-primary mt-3">Tiếp tục mua sắm</a>
+        </div>
+    }
+    else
+    {
+        <div class="modern-table-wrapper">
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="modern-table">
+                        <thead>
+                            <tr>
+                                <th style="width: 100px;">Mã ĐH</th>
+                                <th style="width: 150px;">Ngày đặt</th>
+                                <th style="width: 180px;">Người nhận</th>
+                                <th>Địa chỉ giao</th>
+                                <th>Chi tiết sản phẩm</th>
+                                <th style="width: 140px;">Tổng tiền</th>
+                                <th style="width: 150px;">Trạng thái</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var order in Model)
+                            {
+                                <tr>
+                                    <td class="fw-bold text-primary">#@order.Id</td>
+                                    <td>@order.OrderDate.ToString("dd/MM/yyyy HH:mm")</td>
+                                    <td>
+                                        <div class="fw-semibold">@order.CustomerName</div>
+                                        <small class="text-muted">@order.CustomerPhone</small>
+                                    </td>
+                                    <td>
+                                        <div class="text-truncate" style="max-width: 180px;" title="@order.ShippingAddress">
+                                            @order.ShippingAddress
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <ul class="list-unstyled mb-0 small lh-sm">
+                                            @if (order.OrderDetails != null)
+                                            {
+                                                foreach (var item in order.OrderDetails)
+                                                {
+                                                    <li>• @item.Product?.Name <span class="text-muted">(x@item.Quantity)</span></li>
+                                                }
+                                            }
+                                        </ul>
+                                    </td>
+                                    <td class="fw-bold text-danger">@order.TotalPrice.ToString("N0") đ</td>
+                                    <td>
+                                        @if (order.Status == "Pending")
+                                        {
+                                            <span class="badge bg-warning text-dark px-3 py-1 rounded-pill">Chờ xử lý</span>
+                                        }
+                                        else if (order.Status == "Confirmed")
+                                        {
+                                            <span class="badge bg-info text-white px-3 py-1 rounded-pill">Đã chấp nhận</span>
+                                        }
+                                        else if (order.Status == "Shipping")
+                                        {
+                                            <span class="badge bg-primary text-white px-3 py-1 rounded-pill">Đang giao hàng</span>
+                                        }
+                                        else if (order.Status == "Delivered")
+                                        {
+                                            <span class="badge bg-success text-white px-3 py-1 rounded-pill">Đã giao hàng</span>
+                                        }
+                                        else if (order.Status == "Cancelled")
+                                        {
+                                            <span class="badge bg-danger text-white px-3 py-1 rounded-pill">Đã hủy</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge bg-secondary text-white px-3 py-1 rounded-pill">@order.Status</span>
+                                        }
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
             </div>
         </div>
-    </div>
+    }
 </div>
-
-@section Scripts {
-    <script>
-        function formatMoney(number) {
-            return Number(number).toLocaleString('vi-VN') + 'đ';
-        }
-
-        function getOrders() {
-            return JSON.parse(localStorage.getItem('webtech_orders')) || [];
-        }
-
-        function saveOrders(orders) {
-            localStorage.setItem('webtech_orders', JSON.stringify(orders));
-        }
-
-        function getStatusBadge(status) {
-            if (status === 'Đã xác nhận') {
-                return '<span class="badge bg-success px-3 py-2">Đã xác nhận</span>';
-            }
-
-            if (status === 'Đã hủy') {
-                return '<span class="badge bg-danger px-3 py-2">Đã hủy</span>';
-            }
-
-            return '<span class="badge bg-warning text-dark px-3 py-2">Chờ xác nhận</span>';
-        }
-
-        function renderOrders() {
-            const orders = getOrders();
-            const ordersList = document.getElementById('ordersList');
-
-            if (orders.length === 0) {
-                ordersList.innerHTML = `
-                            <div class="card border-0 shadow-sm rounded-4">
-                                <div class="card-body text-center py-5">
-                                    <i class="fa-solid fa-box-open display-4 text-muted mb-3"></i>
-                                    <h5 class="text-muted">Chưa có đơn hàng nào.</h5>
-                                </div>
-                            </div>
-                        `;
-                return;
-            }
-
-            let html = '';
-
-            orders.forEach(order => {
-                let itemsHtml = '';
-
-                order.items.forEach(item => {
-                    const itemTotal = Number(item.priceNum ?? item.PriceNum) * Number(item.qty ?? item.Qty);
-
-                    itemsHtml += `
-                                <div class="d-flex align-items-center border-bottom py-2">
-                                    <div class="me-3 border rounded-3 d-flex align-items-center justify-content-center"
-                                         style="width: 70px; height: 70px; overflow: hidden;">
-                                        <img src="${item.img ?? item.Img}"
-                                             alt="${item.name ?? item.Name}"
-                                             class="img-fluid"
-                                             style="max-width: 100%; max-height: 100%; object-fit: contain;" />
-                                    </div>
-
-                                    <div class="flex-grow-1">
-                                        <div class="fw-bold">${item.name ?? item.Name}</div>
-                                        <div class="text-muted">Số lượng: ${item.qty ?? item.Qty}</div>
-                                    </div>
-
-                                    <div class="fw-bold text-end" style="color: #04AA6D;">
-                                        ${formatMoney(itemTotal)}
-                                    </div>
-                                </div>
-                            `;
-                });
-
-                let actionHtml = '';
-
-                if (order.status === 'Chờ xác nhận') {
-                    actionHtml = `
-                                <div class="card-footer bg-white border-0 px-4 pb-4">
-                                    <div class="d-flex flex-wrap justify-content-end gap-2">
-                                        <button type="button"
-                                                class="btn btn-success"
-                                                onclick="confirmOrder(${order.id})">
-                                            <i class="fa-solid fa-check me-1"></i>Xác nhận
-                                        </button>
-
-                                        <button type="button"
-                                                class="btn btn-outline-danger"
-                                                onclick="openCancelModal(${order.id})">
-                                            <i class="fa-solid fa-ban me-1"></i>Hủy đơn
-                                        </button>
-                                    </div>
-                                </div>
-                            `;
-                }
-
-                let cancelReasonHtml = '';
-
-                if (order.status === 'Đã hủy') {
-                    cancelReasonHtml = `
-                                <p class="mb-0 text-danger">
-                                    <strong>Lý do hủy:</strong> ${order.cancelReason}
-                                </p>
-                            `;
-                }
-
-                html += `
-                            <div class="card border-0 shadow-sm rounded-4 mb-4">
-                                <div class="card-header bg-white p-4">
-                                    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
-                                        <div>
-                                            <h5 class="fw-bold mb-1">Đơn hàng #${order.id}</h5>
-                                            <div class="text-muted">
-                                                <i class="fa-solid fa-clock me-1"></i>${order.orderDate}
-                                            </div>
-                                        </div>
-
-                                        ${getStatusBadge(order.status)}
-                                    </div>
-                                </div>
-
-                                <div class="card-body p-4">
-                                    <div class="row g-4">
-                                        <div class="col-lg-4">
-                                            <h6 class="fw-bold mb-3" style="color: #199cff;">
-                                                <i class="fa-solid fa-user me-1"></i>Khách hàng
-                                            </h6>
-
-                                            <p class="mb-2"><strong>Họ tên:</strong> ${order.customerName}</p>
-                                            <p class="mb-2"><strong>SĐT:</strong> ${order.customerPhone}</p>
-                                            <p class="mb-2"><strong>Địa chỉ:</strong> ${order.customerAddress}</p>
-                                            ${cancelReasonHtml}
-                                        </div>
-
-                                        <div class="col-lg-8">
-                                            <h6 class="fw-bold mb-3" style="color: #199cff;">
-                                                <i class="fa-solid fa-box me-1"></i>Sản phẩm
-                                            </h6>
-
-                                            ${itemsHtml}
-
-                                            <div class="d-flex justify-content-between align-items-center mt-3">
-                                                <h5 class="fw-bold mb-0">Tổng tiền:</h5>
-                                                <h4 class="fw-bold mb-0" style="color: #04AA6D;">
-                                                    ${formatMoney(order.total)}
-                                                </h4>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                ${actionHtml}
-                            </div>
-                        `;
-            });
-
-            ordersList.innerHTML = html;
-        }
-
-        function confirmOrder(orderId) {
-            let orders = getOrders();
-
-            orders = orders.map(order => {
-                if (order.id === orderId && order.status === 'Chờ xác nhận') {
-                    order.status = 'Đã xác nhận';
-                    order.cancelReason = '';
-                }
-
-                return order;
-            });
-
-            saveOrders(orders);
-            renderOrders();
-        }
-
-        function openCancelModal(orderId) {
-            document.getElementById('cancelOrderId').value = orderId;
-            document.getElementById('cancelReason').value = '';
-
-            const modal = new bootstrap.Modal(document.getElementById('cancelOrderModal'));
-            modal.show();
-        }
-
-        function submitCancelOrder() {
-            const orderId = Number(document.getElementById('cancelOrderId').value);
-            const reason = document.getElementById('cancelReason').value.trim();
-
-            if (reason === '') {
-                alert('Vui lòng nhập lý do hủy đơn.');
-                return;
-            }
-
-            let orders = getOrders();
-
-            orders = orders.map(order => {
-                if (order.id === orderId && order.status === 'Chờ xác nhận') {
-                    order.status = 'Đã hủy';
-                    order.cancelReason = reason;
-                }
-
-                return order;
-            });
-
-            saveOrders(orders);
-
-            const modalElement = document.getElementById('cancelOrderModal');
-            const modal = bootstrap.Modal.getInstance(modalElement);
-
-            if (modal) {
-                modal.hide();
-            }
-
-            renderOrders();
-        }
-
-        document.addEventListener('DOMContentLoaded', renderOrders);
-    </script>
-}

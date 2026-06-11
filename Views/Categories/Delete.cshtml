@@ -5,15 +5,15 @@
 }
 
 <div class="container py-4">
-    <div class="card border-0 shadow-sm rounded-4 overflow-hidden">
-        <div class="card-header bg-danger text-white p-4">
+    <div class="form-card overflow-hidden">
+        <div class="card-header bg-danger text-white p-4" style="margin: -2rem -2rem 2rem -2rem; border-radius: var(--radius-lg) var(--radius-lg) 0 0;">
             <h1 class="h3 fw-bold mb-1">
                 <i class="fa-solid fa-triangle-exclamation me-2"></i>Xóa danh mục
             </h1>
             <p class="mb-0 opacity-75">Kiểm tra kỹ trước khi xóa danh mục.</p>
         </div>
 
-        <div class="card-body p-4">
+        <div class="card-body p-0">
             <div class="alert alert-warning" role="alert">
                 Bạn có chắc muốn xóa danh mục <strong>@Model.Name</strong> không?
             </div>
@@ -22,16 +22,16 @@
                 Lưu ý: nếu danh mục đang có sản phẩm, hệ thống có thể không cho xóa do ràng buộc dữ liệu.
             </p>
 
-            <form asp-action="Delete" asp-route-id="@Model.Id" method="post" class="d-flex flex-wrap gap-2">
+            <form asp-action="Delete" asp-route-id="@Model.Id" method="post" class="d-flex flex-wrap gap-2 mt-4">
                 @Html.AntiForgeryToken()
 
                 <input type="hidden" asp-for="Id" />
 
-                <button type="submit" class="btn btn-danger px-4">
+                <button type="submit" class="modern-btn modern-btn-danger px-4">
                     <i class="fa-solid fa-trash-can me-1"></i> Xóa danh mục
                 </button>
 
-                <a asp-action="Index" class="btn btn-outline-secondary px-4">
+                <a asp-action="Index" class="modern-btn modern-btn-secondary px-4">
                     <i class="fa-solid fa-arrow-left me-1"></i> Quay lại
                 </a>
             </form>

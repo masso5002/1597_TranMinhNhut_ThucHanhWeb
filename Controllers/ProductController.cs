@@ -1,5 +1,6 @@
-﻿using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
+using Microsoft.AspNetCore.Authorization;
 using WebBanHang.Models;
 using WebBanHang.Repositories;
 
@@ -41,15 +42,17 @@ namespace WebBanHang.Controllers
             return View(product);
         }
 
+        [Authorize(Roles = "Admin")]
         public IActionResult Add()
         {
-            ViewBag.Categories = new SelectList(_categoryRepository.GetAll(), "Id", "Name");
+            var categories = _categoryRepository.GetAll();
+            ViewBag.Categories = new SelectList(categories, "Id", "Name");
             return View();
         }
 
         [HttpPost]
-        [ValidateAntiForgeryToken]
-        public IActionResult Add(Product product, IFormFile? imageUrl)
+        [Authorize(Roles = "Admin")]
+        public async Task<IActionResult> Add(Product product, IFormFile imageUrl, List<IFormFile> imageUrls)
         {
             if (imageUrl != null)
             {
@@ -66,6 +69,7 @@ namespace WebBanHang.Controllers
             return View(product);
         }
 
+        [Authorize(Roles = "Admin")]
         public IActionResult Update(int id)
         {
             var product = _productRepository.GetById(id);
@@ -81,6 +85,7 @@ namespace WebBanHang.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
+        [Authorize(Roles = "Admin")]
         public IActionResult Update(Product product, IFormFile? imageUrl)
         {
             var oldProduct = _productRepository.GetById(product.Id);
@@ -109,6 +114,7 @@ namespace WebBanHang.Controllers
             return View(product);
         }
 
+        [Authorize(Roles = "Admin")]
         public IActionResult Delete(int id)
         {
             var product = _productRepository.GetById(id);
@@ -123,6 +129,7 @@ namespace WebBanHang.Controllers
 
         [HttpPost, ActionName("Delete")]
         [ValidateAntiForgeryToken]
+        [Authorize(Roles = "Admin")]
         public IActionResult DeleteConfirmed(int id)
         {
             _productRepository.Delete(id);

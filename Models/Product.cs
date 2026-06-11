@@ -1,4 +1,4 @@
-﻿using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations;
 
 namespace WebBanHang.Models
 {
@@ -21,5 +21,7 @@ namespace WebBanHang.Models
         public int CategoryId { get; set; }
 
         public Category? Category { get; set; }
+
+        public List<ProductImage>? Images { get; set; }
     }
 }
