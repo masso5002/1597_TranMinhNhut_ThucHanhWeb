@@ -1,4 +1,4 @@
-# Đồ Án Web Bán Hàng ASP.NET Core MVC (Bài 3 - 5)
+# Web Bán Hàng ASP.NET Core MVC
 
 Website bán hàng được xây dựng bằng ASP.NET Core MVC, Entity Framework Core và Identity.
 
