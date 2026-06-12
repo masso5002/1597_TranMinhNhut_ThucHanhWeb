@@ -1,4 +1,6 @@
 ﻿using WebBanHang.Models;
+using Microsoft.EntityFrameworkCore;
+
 
 namespace WebBanHang.Repositories
 {

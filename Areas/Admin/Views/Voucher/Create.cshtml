@@ -1,0 +1,78 @@
+﻿@model WebBanHang.Models.Voucher
+
+@{
+    ViewData["Title"] = "Tạo voucher";
+}
+
+<div class="page-container fade-in">
+    <h3 class="fw-bold mb-4">
+        <i class="fa-solid fa-ticket text-primary me-2"></i>Tạo voucher
+    </h3>
+
+    <div class="modern-card">
+        <div class="card-body p-4">
+            <form asp-area="Admin" asp-controller="Voucher" asp-action="Create" method="post">
+                @Html.AntiForgeryToken()
+
+                <div asp-validation-summary="All" class="text-danger mb-3"></div>
+
+                <div class="mb-3">
+                    <label asp-for="Code" class="form-label fw-bold">Mã voucher</label>
+                    <input asp-for="Code" class="form-control" placeholder="VD: SALE10" />
+                    <span asp-validation-for="Code" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="DiscountType" class="form-label fw-bold">Loại giảm</label>
+                    <select asp-for="DiscountType" class="form-select">
+                        <option value="Percent">Giảm theo phần trăm</option>
+                        <option value="Amount">Giảm tiền trực tiếp</option>
+                        <option value="FreeShip">Miễn phí vận chuyển</option>
+                    </select>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Value" class="form-label fw-bold">Giá trị</label>
+                    <input asp-for="Value" class="form-control" />
+                    <div class="text-muted small">
+                        Percent: nhập 10 nghĩa là giảm 10%. Amount: nhập 50000 nghĩa là giảm 50.000đ. FreeShip có thể nhập 0.
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="MinOrderAmount" class="form-label fw-bold">Đơn tối thiểu</label>
+                    <input asp-for="MinOrderAmount" class="form-control" />
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="StartDate" class="form-label fw-bold">Ngày bắt đầu</label>
+                        <input asp-for="StartDate" type="datetime-local" class="form-control" />
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="EndDate" class="form-label fw-bold">Ngày kết thúc</label>
+                        <input asp-for="EndDate" type="datetime-local" class="form-control" />
+                    </div>
+                </div>
+
+                <div class="form-check mb-4">
+                    <input asp-for="IsActive" class="form-check-input" />
+                    <label asp-for="IsActive" class="form-check-label">Kích hoạt</label>
+                </div>
+
+                <button type="submit" class="modern-btn btn-gradient">
+                    Lưu voucher
+                </button>
+
+                <a asp-area="Admin" asp-controller="Voucher" asp-action="Index" class="modern-btn modern-btn-secondary">
+                    Quay lại
+                </a>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

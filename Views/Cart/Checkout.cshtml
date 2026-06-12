@@ -1,86 +1,276 @@
 @model WebBanHang.Models.CheckoutViewModel
+
 @{
     ViewData["Title"] = "Thanh toán";
 }
 
-<div class="detail-container py-4 fade-in">
-    <h3 class="fw-bold mb-4">Thanh toán đơn hàng</h3>
+<div class="page-container">
+    <h3 class="fw-bold mb-4" style="color:#199cff;">
+        <i class="fa-solid fa-credit-card me-2"></i>Thanh toán
+    </h3>
 
-    <div class="row g-4">
-        <div class="col-lg-7">
-            <div class="form-card">
-                <div class="card-body p-0">
-                    <h5 class="fw-bold mb-4">Thông tin giao hàng</h5>
-                    <form asp-controller="Cart" asp-action="Checkout" method="post">
-                        @Html.AntiForgeryToken()
+    <form asp-controller="Cart" asp-action="Checkout" method="post">
+        @Html.AntiForgeryToken()
 
-                        <div asp-validation-summary="ModelOnly" class="text-danger mb-3 small"></div>
+        <div class="row g-4">
+            <div class="col-lg-8">
+                <div class="modern-card mb-4">
+                    <div class="card-body p-4">
+                        <h5 class="fw-bold mb-4 border-bottom pb-3">Thông tin vận chuyển</h5>
+                        <div asp-validation-summary="All" class="text-danger mb-3"></div>
 
                         <div class="mb-3">
-                            <label asp-for="CustomerName" class="form-label fw-semibold">Họ tên người nhận</label>
-                            <input asp-for="CustomerName" class="form-control" placeholder="Nhập họ và tên" />
-                            <span asp-validation-for="CustomerName" class="text-danger small"></span>
+                            <label asp-for="CustomerName" class="form-label fw-bold">Họ tên người nhận</label>
+                            <input asp-for="CustomerName" class="form-control" placeholder="Nhập họ tên người nhận" />
+                            <span asp-validation-for="CustomerName" class="text-danger"></span>
                         </div>
 
-                        <div class="row g-3">
-                            <div class="col-md-6 mb-3">
-                                <label asp-for="CustomerEmail" class="form-label fw-semibold">Địa chỉ Email</label>
-                                <input asp-for="CustomerEmail" class="form-control" placeholder="example@domain.com" />
-                                <span asp-validation-for="CustomerEmail" class="text-danger small"></span>
+                        <div class="mb-3">
+                            <label asp-for="CustomerPhone" class="form-label fw-bold">Số điện thoại</label>
+                            <input asp-for="CustomerPhone" class="form-control" placeholder="Nhập số điện thoại" />
+                            <span asp-validation-for="CustomerPhone" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="CustomerEmail" class="form-label fw-bold">Email</label>
+                            <input asp-for="CustomerEmail" class="form-control" placeholder="Nhập email nếu có" />
+                            <span asp-validation-for="CustomerEmail" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="ShippingAddress" class="form-label fw-bold">Địa chỉ nhận hàng</label>
+                            <input asp-for="ShippingAddress" class="form-control" placeholder="Số nhà, tên đường..." />
+                            <span asp-validation-for="ShippingAddress" class="text-danger"></span>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-4 mb-3">
+                                <label asp-for="Province" class="form-label fw-bold">Tỉnh/Thành phố</label>
+                                <select asp-for="Province" class="form-select" id="provinceSelect">
+                                    <option value="">-- Chọn tỉnh/thành --</option>
+                                </select>
+                                <span asp-validation-for="Province" class="text-danger"></span>
                             </div>
-                            <div class="col-md-6 mb-3">
-                                <label asp-for="CustomerPhone" class="form-label fw-semibold">Số điện thoại</label>
-                                <input asp-for="CustomerPhone" class="form-control" placeholder="Nhập số điện thoại" />
-                                <span asp-validation-for="CustomerPhone" class="text-danger small"></span>
+
+                            <div class="col-md-4 mb-3">
+                                <label asp-for="District" class="form-label fw-bold">Quận/Huyện</label>
+                                <select asp-for="District" class="form-select" id="districtSelect">
+                                    <option value="">-- Chọn quận/huyện --</option>
+                                </select>
+                                <span asp-validation-for="District" class="text-danger"></span>
+                            </div>
+
+                            <div class="col-md-4 mb-3">
+                                <label asp-for="Ward" class="form-label fw-bold">Phường/Xã</label>
+                                <select asp-for="Ward" class="form-select" id="wardSelect">
+                                    <option value="">-- Chọn phường/xã --</option>
+                                </select>
+                                <span asp-validation-for="Ward" class="text-danger"></span>
                             </div>
                         </div>
 
                         <div class="mb-3">
-                            <label asp-for="ShippingAddress" class="form-label fw-semibold">Địa chỉ giao hàng</label>
-                            <textarea asp-for="ShippingAddress" class="form-control" rows="3" placeholder="Nhập số nhà, tên đường, phường/xã, quận/huyện, tỉnh/thành phố..."></textarea>
-                            <span asp-validation-for="ShippingAddress" class="text-danger small"></span>
+                            <label asp-for="Notes" class="form-label fw-bold">Ghi chú giao hàng</label>
+                            <textarea asp-for="Notes" class="form-control" rows="3" placeholder="Ghi chú thêm nếu có"></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="modern-card">
+                    <div class="card-body p-4">
+                        <h5 class="fw-bold mb-4 border-bottom pb-3">Phương thức thanh toán</h5>
+
+                        <div class="payment-option mb-3">
+                            <input asp-for="PaymentMethod" type="radio" value="CreditCard" id="paymentCard" class="form-check-input me-2" />
+                            <label for="paymentCard" class="fw-bold">
+                                <i class="fa-solid fa-credit-card me-2 text-primary"></i>Thẻ tín dụng / Thẻ ghi nợ
+                            </label>
                         </div>
 
-                        <div class="mb-3">
-                            <label asp-for="Notes" class="form-label fw-semibold">Ghi chú giao hàng (Tùy chọn)</label>
-                            <textarea asp-for="Notes" class="form-control" rows="2" placeholder="Ví dụ: Giao giờ hành chính, gọi điện trước khi giao..."></textarea>
-                            <span asp-validation-for="Notes" class="text-danger small"></span>
+                        <div class="payment-option mb-3">
+                            <input asp-for="PaymentMethod" type="radio" value="ApplePay" id="paymentApple" class="form-check-input me-2" />
+                            <label for="paymentApple" class="fw-bold">
+                                <i class="fa-brands fa-apple-pay me-2 text-dark"></i>ApplePay
+                            </label>
                         </div>
 
-                        <button type="submit" class="modern-btn modern-btn-primary fw-bold px-4 py-2 mt-2">
-                            <i class="fa-solid fa-lock me-1"></i> Xác nhận đặt hàng
-                        </button>
-                    </form>
+                        <div class="payment-option mb-3">
+                            <input asp-for="PaymentMethod" type="radio" value="EWallet" id="paymentWallet" class="form-check-input me-2" />
+                            <label for="paymentWallet" class="fw-bold">
+                                <i class="fa-solid fa-wallet me-2 text-success"></i>Ví điện tử
+                            </label>
+                        </div>
+
+                        <div class="payment-option mb-3">
+                            <input asp-for="PaymentMethod" type="radio" value="BankTransfer" id="paymentBank" class="form-check-input me-2" />
+                            <label for="paymentBank" class="fw-bold">
+                                <i class="fa-solid fa-building-columns me-2 text-warning"></i>Chuyển khoản ngân hàng
+                            </label>
+                        </div>
+
+                        <div class="payment-option mb-3">
+                            <input asp-for="PaymentMethod" type="radio" value="COD" id="paymentCOD" class="form-check-input me-2" />
+                            <label for="paymentCOD" class="fw-bold">
+                                <i class="fa-solid fa-money-bill-wave me-2 text-primary"></i>COD / Tiền mặt
+                            </label>
+                        </div>
+
+                        <span asp-validation-for="PaymentMethod" class="text-danger"></span>
+                    </div>
                 </div>
             </div>
-        </div>
 
-        <div class="col-lg-5">
-            <div class="modern-card">
-                <div class="card-body p-4">
-                    <h5 class="fw-bold mb-4">Sản phẩm trong đơn</h5>
-                    <ul class="list-group list-group-flush mb-3">
-                        @foreach(var item in Model.Items)
+            <div class="col-lg-4">
+                <div class="modern-card">
+                    <div class="card-body p-4">
+                        <h5 class="fw-bold mb-4 border-bottom pb-3">Sản phẩm trong đơn</h5>
+
+                        @if (Model.Items != null && Model.Items.Any())
                         {
-                            <li class="list-group-item d-flex justify-content-between lh-sm px-0">
-                                <div>
-                                    <h6 class="my-0">@item.Name</h6>
-                                    <small class="text-muted">SL: @item.Qty x @item.PriceNum.ToString("N0") đ</small>
+                            foreach (var item in Model.Items)
+                            {
+                                <div class="d-flex justify-content-between align-items-start border-bottom py-2">
+                                    <div>
+                                        <div class="fw-bold">@item.Name</div>
+                                        <small class="text-muted">SL: @item.Qty x @item.PriceNum.ToString("N0") đ</small>
+                                    </div>
+
+                                    <strong>@((item.PriceNum * item.Qty).ToString("N0")) đ</strong>
                                 </div>
-                                <span class="text-muted">@((item.PriceNum * item.Qty).ToString("N0")) đ</span>
-                            </li>
+                            }
                         }
-                    </ul>
-                    <div class="d-flex justify-content-between border-top pt-3">
-                        <span class="fw-bold">Tổng cộng (VNĐ)</span>
-                        <strong class="text-danger fs-5">@Model.Total.ToString("N0") đ</strong>
+                        else
+                        {
+                            <div class="alert alert-warning">Không có sản phẩm trong giỏ hàng.</div>
+                        }
+
+                        @if (!string.IsNullOrWhiteSpace(Model.VoucherCode))
+                        {
+                            <div class="alert alert-success py-2 mt-3 mb-0">
+                                Đang áp dụng mã @Model.VoucherCode
+                            </div>
+                        }
+
+                        <div class="mt-4">
+                            <div class="d-flex justify-content-between mb-2">
+                                <span>Tổng tiền hàng:</span>
+                                <strong>@Model.SubTotal.ToString("N0") đ</strong>
+                            </div>
+                            <div class="d-flex justify-content-between mb-2">
+                                <span>Phí vận chuyển:</span>
+                                <strong>@Model.ShippingFee.ToString("N0") đ</strong>
+                            </div>
+                            <div class="d-flex justify-content-between mb-2">
+                                <span>Giảm giá:</span>
+                                <strong class="text-danger">-@Model.Discount.ToString("N0") đ</strong>
+                            </div>
+                            <div class="d-flex justify-content-between align-items-center border-top pt-3">
+                                <span class="fw-bold">Tổng thanh toán:</span>
+                                <span class="fs-4 fw-bold" style="color:#04AA6D;">@Model.Total.ToString("N0") đ</span>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="modern-btn btn-gradient w-100 py-3 fw-bold mt-4">
+                            <i class="fa-solid fa-check me-1"></i>XÁC NHẬN ĐẶT HÀNG
+                        </button>
+
+                        <a asp-controller="Cart" asp-action="Index" class="d-block text-center mt-3 text-decoration-none">
+                            <i class="fa-solid fa-arrow-left me-1"></i>Quay lại giỏ hàng
+                        </a>
                     </div>
                 </div>
             </div>
         </div>
-    </div>
+    </form>
 </div>
+
+<style>
+    .payment-option {
+        border: 1px solid #e5e7eb;
+        border-radius: 12px;
+        padding: 14px 16px;
+        background: #fff;
+        transition: 0.2s;
+    }
+
+    .payment-option:hover {
+        border-color: #199cff;
+        background: #f8fbff;
+    }
+</style>
 
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />
+
+    <script>
+        const addressData = {
+            "TP. Hồ Chí Minh": {
+                "Quận 1": ["Phường Bến Nghé", "Phường Bến Thành", "Phường Cầu Kho"],
+                "Quận Bình Thạnh": ["Phường 1", "Phường 2", "Phường 25"],
+                "TP. Thủ Đức": ["Phường Linh Trung", "Phường Hiệp Bình Chánh", "Phường Bình Thọ"]
+            },
+            "Hà Nội": {
+                "Quận Ba Đình": ["Phường Phúc Xá", "Phường Trúc Bạch", "Phường Đội Cấn"],
+                "Quận Hoàn Kiếm": ["Phường Hàng Bạc", "Phường Hàng Bông", "Phường Tràng Tiền"],
+                "Quận Cầu Giấy": ["Phường Dịch Vọng", "Phường Nghĩa Tân", "Phường Quan Hoa"]
+            },
+            "Bến Tre": {
+                "TP. Bến Tre": ["Phường 1", "Phường 2", "Phường Phú Khương"],
+                "Huyện Thạnh Phú": ["Thị trấn Thạnh Phú", "Xã An Qui", "Xã Bình Thạnh"],
+                "Huyện Mỏ Cày Nam": ["Thị trấn Mỏ Cày", "Xã Định Thủy", "Xã An Thạnh"]
+            }
+        };
+
+        const selectedProvince = "@Model.Province";
+        const selectedDistrict = "@Model.District";
+        const selectedWard = "@Model.Ward";
+        const provinceSelect = document.getElementById("provinceSelect");
+        const districtSelect = document.getElementById("districtSelect");
+        const wardSelect = document.getElementById("wardSelect");
+
+        function clearSelect(select, placeholder) {
+            select.innerHTML = "";
+            const option = document.createElement("option");
+            option.value = "";
+            option.textContent = placeholder;
+            select.appendChild(option);
+        }
+
+        function appendOptions(select, values, selectedValue) {
+            values.forEach(value => {
+                const option = document.createElement("option");
+                option.value = value;
+                option.textContent = value;
+                option.selected = value === selectedValue;
+                select.appendChild(option);
+            });
+        }
+
+        function loadDistricts(province, selectedValue) {
+            clearSelect(districtSelect, "-- Chọn quận/huyện --");
+            clearSelect(wardSelect, "-- Chọn phường/xã --");
+            if (province && addressData[province]) {
+                appendOptions(districtSelect, Object.keys(addressData[province]), selectedValue);
+            }
+        }
+
+        function loadWards(province, district, selectedValue) {
+            clearSelect(wardSelect, "-- Chọn phường/xã --");
+            if (province && district && addressData[province] && addressData[province][district]) {
+                appendOptions(wardSelect, addressData[province][district], selectedValue);
+            }
+        }
+
+        appendOptions(provinceSelect, Object.keys(addressData), selectedProvince);
+        loadDistricts(provinceSelect.value, selectedDistrict);
+        loadWards(provinceSelect.value, districtSelect.value, selectedWard);
+
+        provinceSelect.addEventListener("change", function () {
+            loadDistricts(this.value, "");
+        });
+
+        districtSelect.addEventListener("change", function () {
+            loadWards(provinceSelect.value, this.value, "");
+        });
+    </script>
 }

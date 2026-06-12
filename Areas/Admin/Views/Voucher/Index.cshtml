@@ -1,0 +1,70 @@
+﻿@model IEnumerable<WebBanHang.Models.Voucher>
+
+@{
+    ViewData["Title"] = "Quản lý voucher";
+}
+
+<div class="page-container fade-in">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h3 class="fw-bold">
+            <i class="fa-solid fa-ticket text-primary me-2"></i>Quản lý voucher
+        </h3>
+
+        <a asp-area="Admin" asp-controller="Voucher" asp-action="Create" class="modern-btn btn-gradient">
+            Tạo voucher
+        </a>
+    </div>
+
+    <div class="modern-table-wrapper">
+        <div class="table-responsive">
+            <table class="modern-table">
+                <thead>
+                    <tr>
+                        <th>Mã</th>
+                        <th>Loại giảm</th>
+                        <th>Giá trị</th>
+                        <th>Đơn tối thiểu</th>
+                        <th>Thời hạn</th>
+                        <th>Trạng thái</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td class="fw-bold text-primary">@item.Code</td>
+                            <td>@item.DiscountType</td>
+                            <td>
+                                @if (item.DiscountType == "Percent")
+                                {
+                                    <span>@item.Value%</span>
+                                }
+                                else if (item.DiscountType == "Amount")
+                                {
+                                    <span>@item.Value.ToString("N0") đ</span>
+                                }
+                                else
+                                {
+                                    <span>Miễn phí vận chuyển</span>
+                                }
+                            </td>
+                            <td>@item.MinOrderAmount.ToString("N0") đ</td>
+                            <td>@item.StartDate.ToString("dd/MM/yyyy") - @item.EndDate.ToString("dd/MM/yyyy")</td>
+                            <td>
+                                @if (item.IsActive)
+                                {
+                                    <span class="badge bg-success">Đang bật</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-secondary">Đã tắt</span>
+                                }
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

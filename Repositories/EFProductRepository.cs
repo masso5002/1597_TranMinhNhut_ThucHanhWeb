@@ -14,15 +14,24 @@ namespace WebBanHang.Repositories
         }
 
         public IEnumerable<Product> GetAll()
-        {
-            return _context.Products.Include(p => p.Category).Include(p => p.Images).ToList();
-        }
+{
+    return _context.Products
+        .AsNoTracking()
+        .Include(p => p.Category)
+        .Include(p => p.Images)
+        .ToList();
+}
 
-        public Product GetById(int id)
-        {
-            return _context.Products.Include(p => p.Category).Include(p => p.Images).FirstOrDefault(p => p.Id == id);
-        }
+public Product? GetById(int id)
+{
+    return _context.Products
+        .AsNoTracking()
+        .Include(p => p.Category)
+        .Include(p => p.Images)
+        .FirstOrDefault(p => p.Id == id);
+}
 
+    
         public void Add(Product product)
         {
             _context.Products.Add(product);

@@ -1,0 +1,602 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "M:\\1597_TranMinhNhut_ThucHanhWeb\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{BA6FF412-DF8A-8A9B-14F9-40F3C7FE5CD1}|WebBanHang.csproj|m:\\1597_tranminhnhut_thuchanhweb\\areas\\admin\\views\\order\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{BA6FF412-DF8A-8A9B-14F9-40F3C7FE5CD1}|WebBanHang.csproj|solutionrelative:areas\\admin\\views\\order\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BA6FF412-DF8A-8A9B-14F9-40F3C7FE5CD1}|WebBanHang.csproj|m:\\1597_tranminhnhut_thuchanhweb\\models\\order.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{BA6FF412-DF8A-8A9B-14F9-40F3C7FE5CD1}|WebBanHang.csproj|solutionrelative:models\\order.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BA6FF412-DF8A-8A9B-14F9-40F3C7FE5CD1}|WebBanHang.csproj|m:\\1597_tranminhnhut_thuchanhweb\\views\\orders\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{BA6FF412-DF8A-8A9B-14F9-40F3C7FE5CD1}|WebBanHang.csproj|solutionrelative:views\\orders\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BA6FF412-DF8A-8A9B-14F9-40F3C7FE5CD1}|WebBanHang.csproj|m:\\1597_tranminhnhut_thuchanhweb\\areas\\admin\\views\\dashboard\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{BA6FF412-DF8A-8A9B-14F9-40F3C7FE5CD1}|WebBanHang.csproj|solutionrelative:areas\\admin\\views\\dashboard\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BA6FF412-DF8A-8A9B-14F9-40F3C7FE5CD1}|WebBanHang.csproj|m:\\1597_tranminhnhut_thuchanhweb\\areas\\admin\\controllers\\dashboardcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{BA6FF412-DF8A-8A9B-14F9-40F3C7FE5CD1}|WebBanHang.csproj|solutionrelative:areas\\admin\\controllers\\dashboardcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BA6FF412-DF8A-8A9B-14F9-40F3C7FE5CD1}|WebBanHang.csproj|m:\\1597_tranminhnhut_thuchanhweb\\areas\\admin\\views\\users\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{BA6FF412-DF8A-8A9B-14F9-40F3C7FE5CD1}|WebBanHang.csproj|solutionrelative:areas\\admin\\views\\users\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BA6FF412-DF8A-8A9B-14F9-40F3C7FE5CD1}|WebBanHang.csproj|m:\\1597_tranminhnhut_thuchanhweb\\controllers\\accountcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{BA6FF412-DF8A-8A9B-14F9-40F3C7FE5CD1}|WebBanHang.csproj|solutionrelative:controllers\\accountcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BA6FF412-DF8A-8A9B-14F9-40F3C7FE5CD1}|WebBanHang.csproj|m:\\1597_tranminhnhut_thuchanhweb\\areas\\admin\\views\\shared\\_adminlayout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{BA6FF412-DF8A-8A9B-14F9-40F3C7FE5CD1}|WebBanHang.csproj|solutionrelative:areas\\admin\\views\\shared\\_adminlayout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BA6FF412-DF8A-8A9B-14F9-40F3C7FE5CD1}|WebBanHang.csproj|m:\\1597_tranminhnhut_thuchanhweb\\areas\\admin\\controllers\\vouchercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{BA6FF412-DF8A-8A9B-14F9-40F3C7FE5CD1}|WebBanHang.csproj|solutionrelative:areas\\admin\\controllers\\vouchercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BA6FF412-DF8A-8A9B-14F9-40F3C7FE5CD1}|WebBanHang.csproj|m:\\1597_tranminhnhut_thuchanhweb\\areas\\admin\\controllers\\userscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{BA6FF412-DF8A-8A9B-14F9-40F3C7FE5CD1}|WebBanHang.csproj|solutionrelative:areas\\admin\\controllers\\userscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BA6FF412-DF8A-8A9B-14F9-40F3C7FE5CD1}|WebBanHang.csproj|m:\\1597_tranminhnhut_thuchanhweb\\views\\account\\login.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{BA6FF412-DF8A-8A9B-14F9-40F3C7FE5CD1}|WebBanHang.csproj|solutionrelative:views\\account\\login.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BA6FF412-DF8A-8A9B-14F9-40F3C7FE5CD1}|WebBanHang.csproj|m:\\1597_tranminhnhut_thuchanhweb\\views\\account\\resetpasswordconfirmation.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{BA6FF412-DF8A-8A9B-14F9-40F3C7FE5CD1}|WebBanHang.csproj|solutionrelative:views\\account\\resetpasswordconfirmation.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BA6FF412-DF8A-8A9B-14F9-40F3C7FE5CD1}|WebBanHang.csproj|m:\\1597_tranminhnhut_thuchanhweb\\views\\account\\resetpassword.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{BA6FF412-DF8A-8A9B-14F9-40F3C7FE5CD1}|WebBanHang.csproj|solutionrelative:views\\account\\resetpassword.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BA6FF412-DF8A-8A9B-14F9-40F3C7FE5CD1}|WebBanHang.csproj|m:\\1597_tranminhnhut_thuchanhweb\\views\\account\\forgotpasswordconfirmation.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{BA6FF412-DF8A-8A9B-14F9-40F3C7FE5CD1}|WebBanHang.csproj|solutionrelative:views\\account\\forgotpasswordconfirmation.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BA6FF412-DF8A-8A9B-14F9-40F3C7FE5CD1}|WebBanHang.csproj|m:\\1597_tranminhnhut_thuchanhweb\\views\\account\\forgotpassword.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{BA6FF412-DF8A-8A9B-14F9-40F3C7FE5CD1}|WebBanHang.csproj|solutionrelative:views\\account\\forgotpassword.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BA6FF412-DF8A-8A9B-14F9-40F3C7FE5CD1}|WebBanHang.csproj|m:\\1597_tranminhnhut_thuchanhweb\\models\\forgotpasswordviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{BA6FF412-DF8A-8A9B-14F9-40F3C7FE5CD1}|WebBanHang.csproj|solutionrelative:models\\forgotpasswordviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BA6FF412-DF8A-8A9B-14F9-40F3C7FE5CD1}|WebBanHang.csproj|m:\\1597_tranminhnhut_thuchanhweb\\models\\resetpasswordviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{BA6FF412-DF8A-8A9B-14F9-40F3C7FE5CD1}|WebBanHang.csproj|solutionrelative:models\\resetpasswordviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BA6FF412-DF8A-8A9B-14F9-40F3C7FE5CD1}|WebBanHang.csproj|m:\\1597_tranminhnhut_thuchanhweb\\controllers\\orderscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{BA6FF412-DF8A-8A9B-14F9-40F3C7FE5CD1}|WebBanHang.csproj|solutionrelative:controllers\\orderscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BA6FF412-DF8A-8A9B-14F9-40F3C7FE5CD1}|WebBanHang.csproj|m:\\1597_tranminhnhut_thuchanhweb\\areas\\admin\\controllers\\ordercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{BA6FF412-DF8A-8A9B-14F9-40F3C7FE5CD1}|WebBanHang.csproj|solutionrelative:areas\\admin\\controllers\\ordercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BA6FF412-DF8A-8A9B-14F9-40F3C7FE5CD1}|WebBanHang.csproj|m:\\1597_tranminhnhut_thuchanhweb\\views\\cart\\complete.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{BA6FF412-DF8A-8A9B-14F9-40F3C7FE5CD1}|WebBanHang.csproj|solutionrelative:views\\cart\\complete.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BA6FF412-DF8A-8A9B-14F9-40F3C7FE5CD1}|WebBanHang.csproj|m:\\1597_tranminhnhut_thuchanhweb\\repositories\\iproductrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{BA6FF412-DF8A-8A9B-14F9-40F3C7FE5CD1}|WebBanHang.csproj|solutionrelative:repositories\\iproductrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BA6FF412-DF8A-8A9B-14F9-40F3C7FE5CD1}|WebBanHang.csproj|m:\\1597_tranminhnhut_thuchanhweb\\repositories\\efproductrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{BA6FF412-DF8A-8A9B-14F9-40F3C7FE5CD1}|WebBanHang.csproj|solutionrelative:repositories\\efproductrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BA6FF412-DF8A-8A9B-14F9-40F3C7FE5CD1}|WebBanHang.csproj|m:\\1597_tranminhnhut_thuchanhweb\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{BA6FF412-DF8A-8A9B-14F9-40F3C7FE5CD1}|WebBanHang.csproj|solutionrelative:program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BA6FF412-DF8A-8A9B-14F9-40F3C7FE5CD1}|WebBanHang.csproj|m:\\1597_tranminhnhut_thuchanhweb\\views\\cart\\ordersuccess.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{BA6FF412-DF8A-8A9B-14F9-40F3C7FE5CD1}|WebBanHang.csproj|solutionrelative:views\\cart\\ordersuccess.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BA6FF412-DF8A-8A9B-14F9-40F3C7FE5CD1}|WebBanHang.csproj|m:\\1597_tranminhnhut_thuchanhweb\\views\\cart\\paymentdemo.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{BA6FF412-DF8A-8A9B-14F9-40F3C7FE5CD1}|WebBanHang.csproj|solutionrelative:views\\cart\\paymentdemo.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BA6FF412-DF8A-8A9B-14F9-40F3C7FE5CD1}|WebBanHang.csproj|m:\\1597_tranminhnhut_thuchanhweb\\data\\applicationdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{BA6FF412-DF8A-8A9B-14F9-40F3C7FE5CD1}|WebBanHang.csproj|solutionrelative:data\\applicationdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BA6FF412-DF8A-8A9B-14F9-40F3C7FE5CD1}|WebBanHang.csproj|m:\\1597_tranminhnhut_thuchanhweb\\areas\\admin\\views\\voucher\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{BA6FF412-DF8A-8A9B-14F9-40F3C7FE5CD1}|WebBanHang.csproj|solutionrelative:areas\\admin\\views\\voucher\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BA6FF412-DF8A-8A9B-14F9-40F3C7FE5CD1}|WebBanHang.csproj|m:\\1597_tranminhnhut_thuchanhweb\\areas\\admin\\views\\voucher\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{BA6FF412-DF8A-8A9B-14F9-40F3C7FE5CD1}|WebBanHang.csproj|solutionrelative:areas\\admin\\views\\voucher\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BA6FF412-DF8A-8A9B-14F9-40F3C7FE5CD1}|WebBanHang.csproj|m:\\1597_tranminhnhut_thuchanhweb\\migrations\\applicationdbcontextmodelsnapshot.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{BA6FF412-DF8A-8A9B-14F9-40F3C7FE5CD1}|WebBanHang.csproj|solutionrelative:migrations\\applicationdbcontextmodelsnapshot.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BA6FF412-DF8A-8A9B-14F9-40F3C7FE5CD1}|WebBanHang.csproj|m:\\1597_tranminhnhut_thuchanhweb\\models\\voucher.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{BA6FF412-DF8A-8A9B-14F9-40F3C7FE5CD1}|WebBanHang.csproj|solutionrelative:models\\voucher.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BA6FF412-DF8A-8A9B-14F9-40F3C7FE5CD1}|WebBanHang.csproj|m:\\1597_tranminhnhut_thuchanhweb\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{BA6FF412-DF8A-8A9B-14F9-40F3C7FE5CD1}|WebBanHang.csproj|solutionrelative:views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BA6FF412-DF8A-8A9B-14F9-40F3C7FE5CD1}|WebBanHang.csproj|m:\\1597_tranminhnhut_thuchanhweb\\extensions\\sessionextensions.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{BA6FF412-DF8A-8A9B-14F9-40F3C7FE5CD1}|WebBanHang.csproj|solutionrelative:extensions\\sessionextensions.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BA6FF412-DF8A-8A9B-14F9-40F3C7FE5CD1}|WebBanHang.csproj|m:\\1597_tranminhnhut_thuchanhweb\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{BA6FF412-DF8A-8A9B-14F9-40F3C7FE5CD1}|WebBanHang.csproj|solutionrelative:appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BA6FF412-DF8A-8A9B-14F9-40F3C7FE5CD1}|WebBanHang.csproj|m:\\1597_tranminhnhut_thuchanhweb\\webbanhang.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|",
+      "RelativeMoniker": "D:0:0:{BA6FF412-DF8A-8A9B-14F9-40F3C7FE5CD1}|WebBanHang.csproj|solutionrelative:webbanhang.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 10,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{cce594b6-0c39-4442-ba28-10c64ac7e89f}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "M:\\1597_TranMinhNhut_ThucHanhWeb\\Areas\\Admin\\Views\\Dashboard\\Index.cshtml",
+              "RelativeDocumentMoniker": "Areas\\Admin\\Views\\Dashboard\\Index.cshtml",
+              "ToolTip": "M:\\1597_TranMinhNhut_ThucHanhWeb\\Areas\\Admin\\Views\\Dashboard\\Index.cshtml",
+              "RelativeToolTip": "Areas\\Admin\\Views\\Dashboard\\Index.cshtml",
+              "ViewState": "AQIAADkAAAAAAAAAAAAAAFMAAABWAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-06-12T09:05:18.539Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "DashboardController.cs",
+              "DocumentMoniker": "M:\\1597_TranMinhNhut_ThucHanhWeb\\Areas\\Admin\\Controllers\\DashboardController.cs",
+              "RelativeDocumentMoniker": "Areas\\Admin\\Controllers\\DashboardController.cs",
+              "ToolTip": "M:\\1597_TranMinhNhut_ThucHanhWeb\\Areas\\Admin\\Controllers\\DashboardController.cs",
+              "RelativeToolTip": "Areas\\Admin\\Controllers\\DashboardController.cs",
+              "ViewState": "AQIAABgAAAAAAAAAAAAAwG8AAAABAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-12T09:13:14.669Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "ForgotPasswordConfirmation.cshtml",
+              "DocumentMoniker": "M:\\1597_TranMinhNhut_ThucHanhWeb\\Views\\Account\\ForgotPasswordConfirmation.cshtml",
+              "RelativeDocumentMoniker": "Views\\Account\\ForgotPasswordConfirmation.cshtml",
+              "ToolTip": "M:\\1597_TranMinhNhut_ThucHanhWeb\\Views\\Account\\ForgotPasswordConfirmation.cshtml",
+              "RelativeToolTip": "Views\\Account\\ForgotPasswordConfirmation.cshtml",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAQwCUAAAAGAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-06-12T08:59:44.585Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "ForgotPassword.cshtml",
+              "DocumentMoniker": "M:\\1597_TranMinhNhut_ThucHanhWeb\\Views\\Account\\ForgotPassword.cshtml",
+              "RelativeDocumentMoniker": "Views\\Account\\ForgotPassword.cshtml",
+              "ToolTip": "M:\\1597_TranMinhNhut_ThucHanhWeb\\Views\\Account\\ForgotPassword.cshtml",
+              "RelativeToolTip": "Views\\Account\\ForgotPassword.cshtml",
+              "ViewState": "AQIAAAkAAAAAAAAAAAAQwC4AAAABAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-06-12T08:59:28.559Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "Login.cshtml",
+              "DocumentMoniker": "M:\\1597_TranMinhNhut_ThucHanhWeb\\Views\\Account\\Login.cshtml",
+              "RelativeDocumentMoniker": "Views\\Account\\Login.cshtml",
+              "ToolTip": "M:\\1597_TranMinhNhut_ThucHanhWeb\\Views\\Account\\Login.cshtml",
+              "RelativeToolTip": "Views\\Account\\Login.cshtml",
+              "ViewState": "AQIAAAYAAAAAAAAAAAAAACcAAAAaAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-06-12T08:55:39.342Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 16,
+              "Title": "ResetPasswordViewModel.cs",
+              "DocumentMoniker": "M:\\1597_TranMinhNhut_ThucHanhWeb\\Models\\ResetPasswordViewModel.cs",
+              "RelativeDocumentMoniker": "Models\\ResetPasswordViewModel.cs",
+              "ToolTip": "M:\\1597_TranMinhNhut_ThucHanhWeb\\Models\\ResetPasswordViewModel.cs",
+              "RelativeToolTip": "Models\\ResetPasswordViewModel.cs",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAABUAAAABAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-12T08:53:50.255Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "AccountController.cs",
+              "DocumentMoniker": "M:\\1597_TranMinhNhut_ThucHanhWeb\\Controllers\\AccountController.cs",
+              "RelativeDocumentMoniker": "Controllers\\AccountController.cs",
+              "ToolTip": "M:\\1597_TranMinhNhut_ThucHanhWeb\\Controllers\\AccountController.cs",
+              "RelativeToolTip": "Controllers\\AccountController.cs",
+              "ViewState": "AQIAAMQAAAAAAAAAAAAYwOAAAAABAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-12T06:07:47.878Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "M:\\1597_TranMinhNhut_ThucHanhWeb\\Views\\Orders\\Index.cshtml",
+              "RelativeDocumentMoniker": "Views\\Orders\\Index.cshtml",
+              "ToolTip": "M:\\1597_TranMinhNhut_ThucHanhWeb\\Views\\Orders\\Index.cshtml",
+              "RelativeToolTip": "Views\\Orders\\Index.cshtml",
+              "ViewState": "AQIAAFAAAAAAAAAAAAAlwGIAAAA0AAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-06-12T08:42:52.529Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "Order.cs",
+              "DocumentMoniker": "M:\\1597_TranMinhNhut_ThucHanhWeb\\Models\\Order.cs",
+              "RelativeDocumentMoniker": "Models\\Order.cs",
+              "ToolTip": "M:\\1597_TranMinhNhut_ThucHanhWeb\\Models\\Order.cs",
+              "RelativeToolTip": "Models\\Order.cs",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAABgAAAAAAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-12T07:09:21.092Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "M:\\1597_TranMinhNhut_ThucHanhWeb\\Areas\\Admin\\Views\\Order\\Index.cshtml",
+              "RelativeDocumentMoniker": "Areas\\Admin\\Views\\Order\\Index.cshtml",
+              "ToolTip": "M:\\1597_TranMinhNhut_ThucHanhWeb\\Areas\\Admin\\Views\\Order\\Index.cshtml",
+              "RelativeToolTip": "Areas\\Admin\\Views\\Order\\Index.cshtml",
+              "ViewState": "AQIAADwAAAAAAAAAAAAAAHUAAABmAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-06-12T08:41:56.558Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "UsersController.cs",
+              "DocumentMoniker": "M:\\1597_TranMinhNhut_ThucHanhWeb\\Areas\\Admin\\Controllers\\UsersController.cs",
+              "RelativeDocumentMoniker": "Areas\\Admin\\Controllers\\UsersController.cs",
+              "ToolTip": "M:\\1597_TranMinhNhut_ThucHanhWeb\\Areas\\Admin\\Controllers\\UsersController.cs",
+              "RelativeToolTip": "Areas\\Admin\\Controllers\\UsersController.cs",
+              "ViewState": "AQIAAGkAAAAAAAAAAAAYwI4AAAABAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-12T09:02:42.769Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "M:\\1597_TranMinhNhut_ThucHanhWeb\\Areas\\Admin\\Views\\Users\\Index.cshtml",
+              "RelativeDocumentMoniker": "Areas\\Admin\\Views\\Users\\Index.cshtml",
+              "ToolTip": "M:\\1597_TranMinhNhut_ThucHanhWeb\\Areas\\Admin\\Views\\Users\\Index.cshtml",
+              "RelativeToolTip": "Areas\\Admin\\Views\\Users\\Index.cshtml",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAAIQAAAAcAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-06-12T09:03:39.535Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "VoucherController.cs",
+              "DocumentMoniker": "M:\\1597_TranMinhNhut_ThucHanhWeb\\Areas\\Admin\\Controllers\\VoucherController.cs",
+              "RelativeDocumentMoniker": "Areas\\Admin\\Controllers\\VoucherController.cs",
+              "ToolTip": "M:\\1597_TranMinhNhut_ThucHanhWeb\\Areas\\Admin\\Controllers\\VoucherController.cs",
+              "RelativeToolTip": "Areas\\Admin\\Controllers\\VoucherController.cs",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAqwAoAAAAiAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-12T06:56:57.997Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "_AdminLayout.cshtml",
+              "DocumentMoniker": "M:\\1597_TranMinhNhut_ThucHanhWeb\\Areas\\Admin\\Views\\Shared\\_AdminLayout.cshtml",
+              "RelativeDocumentMoniker": "Areas\\Admin\\Views\\Shared\\_AdminLayout.cshtml",
+              "ToolTip": "M:\\1597_TranMinhNhut_ThucHanhWeb\\Areas\\Admin\\Views\\Shared\\_AdminLayout.cshtml",
+              "RelativeToolTip": "Areas\\Admin\\Views\\Shared\\_AdminLayout.cshtml",
+              "ViewState": "AQIAABkAAAAAAAAAAAAowDEAAAAUAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-06-12T06:58:49.418Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "ResetPassword.cshtml",
+              "DocumentMoniker": "M:\\1597_TranMinhNhut_ThucHanhWeb\\Views\\Account\\ResetPassword.cshtml",
+              "RelativeDocumentMoniker": "Views\\Account\\ResetPassword.cshtml",
+              "ToolTip": "M:\\1597_TranMinhNhut_ThucHanhWeb\\Views\\Account\\ResetPassword.cshtml",
+              "RelativeToolTip": "Views\\Account\\ResetPassword.cshtml",
+              "ViewState": "AQIAABcAAAAAAAAAAAAQwDwAAAABAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-06-12T09:00:01.201Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "ResetPasswordConfirmation.cshtml",
+              "DocumentMoniker": "M:\\1597_TranMinhNhut_ThucHanhWeb\\Views\\Account\\ResetPasswordConfirmation.cshtml",
+              "RelativeDocumentMoniker": "Views\\Account\\ResetPasswordConfirmation.cshtml",
+              "ToolTip": "M:\\1597_TranMinhNhut_ThucHanhWeb\\Views\\Account\\ResetPasswordConfirmation.cshtml",
+              "RelativeToolTip": "Views\\Account\\ResetPasswordConfirmation.cshtml",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAABYAAAAGAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-06-12T09:00:14.539Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
+              "Title": "ForgotPasswordViewModel.cs",
+              "DocumentMoniker": "M:\\1597_TranMinhNhut_ThucHanhWeb\\Models\\ForgotPasswordViewModel.cs",
+              "RelativeDocumentMoniker": "Models\\ForgotPasswordViewModel.cs",
+              "ToolTip": "M:\\1597_TranMinhNhut_ThucHanhWeb\\Models\\ForgotPasswordViewModel.cs",
+              "RelativeToolTip": "Models\\ForgotPasswordViewModel.cs",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAAAoAAAABAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-12T08:53:32.239Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 17,
+              "Title": "OrdersController.cs",
+              "DocumentMoniker": "M:\\1597_TranMinhNhut_ThucHanhWeb\\Controllers\\OrdersController.cs",
+              "RelativeDocumentMoniker": "Controllers\\OrdersController.cs",
+              "ToolTip": "M:\\1597_TranMinhNhut_ThucHanhWeb\\Controllers\\OrdersController.cs",
+              "RelativeToolTip": "Controllers\\OrdersController.cs",
+              "ViewState": "AQIAABAAAAAAAAAAAAA1wCQAAAA7AAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-12T08:49:53.898Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 18,
+              "Title": "OrderController.cs",
+              "DocumentMoniker": "M:\\1597_TranMinhNhut_ThucHanhWeb\\Areas\\Admin\\Controllers\\OrderController.cs",
+              "RelativeDocumentMoniker": "Areas\\Admin\\Controllers\\OrderController.cs",
+              "ToolTip": "M:\\1597_TranMinhNhut_ThucHanhWeb\\Areas\\Admin\\Controllers\\OrderController.cs",
+              "RelativeToolTip": "Areas\\Admin\\Controllers\\OrderController.cs",
+              "ViewState": "AQIAAGIAAAAAAAAAAAAIwAAAAAAAAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-12T08:49:30.948Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 21,
+              "Title": "EFProductRepository.cs",
+              "DocumentMoniker": "M:\\1597_TranMinhNhut_ThucHanhWeb\\Repositories\\EFProductRepository.cs",
+              "RelativeDocumentMoniker": "Repositories\\EFProductRepository.cs",
+              "ToolTip": "M:\\1597_TranMinhNhut_ThucHanhWeb\\Repositories\\EFProductRepository.cs",
+              "RelativeToolTip": "Repositories\\EFProductRepository.cs",
+              "ViewState": "AQIAAA8AAAAAAAAAAAA5wCEAAAAEAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-12T08:36:32.681Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 20,
+              "Title": "IProductRepository.cs",
+              "DocumentMoniker": "M:\\1597_TranMinhNhut_ThucHanhWeb\\Repositories\\IProductRepository.cs",
+              "RelativeDocumentMoniker": "Repositories\\IProductRepository.cs",
+              "ToolTip": "M:\\1597_TranMinhNhut_ThucHanhWeb\\Repositories\\IProductRepository.cs",
+              "RelativeToolTip": "Repositories\\IProductRepository.cs",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAAAMAAAAAAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-12T08:35:57.093Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 22,
+              "Title": "Program.cs",
+              "DocumentMoniker": "M:\\1597_TranMinhNhut_ThucHanhWeb\\Program.cs",
+              "RelativeDocumentMoniker": "Program.cs",
+              "ToolTip": "M:\\1597_TranMinhNhut_ThucHanhWeb\\Program.cs",
+              "RelativeToolTip": "Program.cs",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAAAQAAAAeAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-12T08:31:09.336Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 23,
+              "Title": "OrderSuccess.cshtml",
+              "DocumentMoniker": "M:\\1597_TranMinhNhut_ThucHanhWeb\\Views\\Cart\\OrderSuccess.cshtml",
+              "RelativeDocumentMoniker": "Views\\Cart\\OrderSuccess.cshtml",
+              "ToolTip": "M:\\1597_TranMinhNhut_ThucHanhWeb\\Views\\Cart\\OrderSuccess.cshtml",
+              "RelativeToolTip": "Views\\Cart\\OrderSuccess.cshtml",
+              "ViewState": "AQIAAGAAAAAAAAAAAAAQwIsAAAA9AAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-06-12T07:44:16.31Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 26,
+              "Title": "Create.cshtml",
+              "DocumentMoniker": "M:\\1597_TranMinhNhut_ThucHanhWeb\\Areas\\Admin\\Views\\Voucher\\Create.cshtml",
+              "RelativeDocumentMoniker": "Areas\\Admin\\Views\\Voucher\\Create.cshtml",
+              "ToolTip": "M:\\1597_TranMinhNhut_ThucHanhWeb\\Areas\\Admin\\Views\\Voucher\\Create.cshtml",
+              "RelativeToolTip": "Areas\\Admin\\Views\\Voucher\\Create.cshtml",
+              "ViewState": "AQIAACUAAAAAAAAAAAAcwE0AAAABAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-06-12T06:57:51.454Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 27,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "M:\\1597_TranMinhNhut_ThucHanhWeb\\Areas\\Admin\\Views\\Voucher\\Index.cshtml",
+              "RelativeDocumentMoniker": "Areas\\Admin\\Views\\Voucher\\Index.cshtml",
+              "ToolTip": "M:\\1597_TranMinhNhut_ThucHanhWeb\\Areas\\Admin\\Views\\Voucher\\Index.cshtml",
+              "RelativeToolTip": "Areas\\Admin\\Views\\Voucher\\Index.cshtml",
+              "ViewState": "AQIAAB0AAAAAAAAAAAAcwEUAAAAGAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-06-12T06:57:33.534Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 19,
+              "Title": "Complete.cshtml",
+              "DocumentMoniker": "M:\\1597_TranMinhNhut_ThucHanhWeb\\Views\\Cart\\Complete.cshtml",
+              "RelativeDocumentMoniker": "Views\\Cart\\Complete.cshtml",
+              "ToolTip": "M:\\1597_TranMinhNhut_ThucHanhWeb\\Views\\Cart\\Complete.cshtml",
+              "RelativeToolTip": "Views\\Cart\\Complete.cshtml",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-06-12T06:41:46.148Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 25,
+              "Title": "ApplicationDbContext.cs",
+              "DocumentMoniker": "M:\\1597_TranMinhNhut_ThucHanhWeb\\Data\\ApplicationDbContext.cs",
+              "RelativeDocumentMoniker": "Data\\ApplicationDbContext.cs",
+              "ToolTip": "M:\\1597_TranMinhNhut_ThucHanhWeb\\Data\\ApplicationDbContext.cs",
+              "RelativeToolTip": "Data\\ApplicationDbContext.cs",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAADgAAAAqAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-12T06:51:27.079Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 29,
+              "Title": "Voucher.cs",
+              "DocumentMoniker": "M:\\1597_TranMinhNhut_ThucHanhWeb\\Models\\Voucher.cs",
+              "RelativeDocumentMoniker": "Models\\Voucher.cs",
+              "ToolTip": "M:\\1597_TranMinhNhut_ThucHanhWeb\\Models\\Voucher.cs",
+              "RelativeToolTip": "Models\\Voucher.cs",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAABsAAAABAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-12T06:50:57.939Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 24,
+              "Title": "PaymentDemo.cshtml",
+              "DocumentMoniker": "M:\\1597_TranMinhNhut_ThucHanhWeb\\Views\\Cart\\PaymentDemo.cshtml",
+              "RelativeDocumentMoniker": "Views\\Cart\\PaymentDemo.cshtml",
+              "ToolTip": "M:\\1597_TranMinhNhut_ThucHanhWeb\\Views\\Cart\\PaymentDemo.cshtml",
+              "RelativeToolTip": "Views\\Cart\\PaymentDemo.cshtml",
+              "ViewState": "AQIAAFUAAAAAAAAAAAAlwHMAAAATAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-06-12T07:27:27.916Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 30,
+              "Title": "_Layout.cshtml",
+              "DocumentMoniker": "M:\\1597_TranMinhNhut_ThucHanhWeb\\Views\\Shared\\_Layout.cshtml",
+              "RelativeDocumentMoniker": "Views\\Shared\\_Layout.cshtml",
+              "ToolTip": "M:\\1597_TranMinhNhut_ThucHanhWeb\\Views\\Shared\\_Layout.cshtml",
+              "RelativeToolTip": "Views\\Shared\\_Layout.cshtml",
+              "ViewState": "AQIAAB4AAAAAAAAAAAAWwEYAAAAWAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-06-12T06:28:28.162Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 28,
+              "Title": "ApplicationDbContextModelSnapshot.cs",
+              "DocumentMoniker": "M:\\1597_TranMinhNhut_ThucHanhWeb\\Migrations\\ApplicationDbContextModelSnapshot.cs",
+              "RelativeDocumentMoniker": "Migrations\\ApplicationDbContextModelSnapshot.cs",
+              "ToolTip": "M:\\1597_TranMinhNhut_ThucHanhWeb\\Migrations\\ApplicationDbContextModelSnapshot.cs",
+              "RelativeToolTip": "Migrations\\ApplicationDbContextModelSnapshot.cs",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-12T06:17:56.229Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 31,
+              "Title": "SessionExtensions.cs",
+              "DocumentMoniker": "M:\\1597_TranMinhNhut_ThucHanhWeb\\Extensions\\SessionExtensions.cs",
+              "RelativeDocumentMoniker": "Extensions\\SessionExtensions.cs",
+              "ToolTip": "M:\\1597_TranMinhNhut_ThucHanhWeb\\Extensions\\SessionExtensions.cs",
+              "RelativeToolTip": "Extensions\\SessionExtensions.cs",
+              "ViewState": "AQIAAAoAAAAAAAAAAAAgwBIAAAAAAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-12T06:26:19.341Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 32,
+              "Title": "appsettings.json",
+              "DocumentMoniker": "M:\\1597_TranMinhNhut_ThucHanhWeb\\appsettings.json",
+              "RelativeDocumentMoniker": "appsettings.json",
+              "ToolTip": "M:\\1597_TranMinhNhut_ThucHanhWeb\\appsettings.json",
+              "RelativeToolTip": "appsettings.json",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAAAsAAAABAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-06-12T06:17:57.956Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 33,
+              "Title": "WebBanHang",
+              "DocumentMoniker": "M:\\1597_TranMinhNhut_ThucHanhWeb\\WebBanHang.csproj",
+              "RelativeDocumentMoniker": "WebBanHang.csproj",
+              "ToolTip": "M:\\1597_TranMinhNhut_ThucHanhWeb\\WebBanHang.csproj",
+              "RelativeToolTip": "WebBanHang.csproj",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAABsAAAAAAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
+              "WhenOpened": "2026-06-12T06:13:01.315Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

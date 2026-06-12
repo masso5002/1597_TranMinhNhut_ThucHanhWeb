@@ -1,283 +1,299 @@
 {
   "Files": [
     {
-      "Id": "M:\\2380601597_TranMinhNhut\\Bai2\\WebBanHang\\WebBanHang\\obj\\Debug\\net8.0\\scopedcss\\projectbundle\\WebBanHang.bundle.scp.css",
+      "Id": "M:\\1597_TranMinhNhut_ThucHanhWeb\\obj\\Debug\\net8.0\\scopedcss\\projectbundle\\WebBanHang.bundle.scp.css",
       "PackagePath": "staticwebassets\\WebBanHang.bundle.scp.css"
     },
     {
-      "Id": "M:\\2380601597_TranMinhNhut\\Bai2\\WebBanHang\\WebBanHang\\wwwroot\\css\\site.css",
+      "Id": "M:\\1597_TranMinhNhut_ThucHanhWeb\\wwwroot\\css\\admin.css",
+      "PackagePath": "staticwebassets\\css\\admin.css"
+    },
+    {
+      "Id": "M:\\1597_TranMinhNhut_ThucHanhWeb\\wwwroot\\css\\site.css",
       "PackagePath": "staticwebassets\\css\\site.css"
     },
     {
-      "Id": "M:\\2380601597_TranMinhNhut\\Bai2\\WebBanHang\\WebBanHang\\wwwroot\\favicon.ico",
+      "Id": "M:\\1597_TranMinhNhut_ThucHanhWeb\\wwwroot\\favicon.ico",
       "PackagePath": "staticwebassets\\favicon.ico"
     },
     {
-      "Id": "M:\\2380601597_TranMinhNhut\\Bai2\\WebBanHang\\WebBanHang\\wwwroot\\images\\banner-1.jpg",
+      "Id": "M:\\1597_TranMinhNhut_ThucHanhWeb\\wwwroot\\images\\b3dfb1ff-aaad-45c8-a513-4d1ee7a3b12a_z4784942684593-d363ab299f615f64045028c35cbf9ad8-58841c80-db07-4639-ac2c-c32348300a9c.webp",
+      "PackagePath": "staticwebassets\\images\\b3dfb1ff-aaad-45c8-a513-4d1ee7a3b12a_z4784942684593-d363ab299f615f64045028c35cbf9ad8-58841c80-db07-4639-ac2c-c32348300a9c.webp"
+    },
+    {
+      "Id": "M:\\1597_TranMinhNhut_ThucHanhWeb\\wwwroot\\images\\banner-1.jpg",
       "PackagePath": "staticwebassets\\images\\banner-1.jpg"
     },
     {
-      "Id": "M:\\2380601597_TranMinhNhut\\Bai2\\WebBanHang\\WebBanHang\\wwwroot\\images\\banner-2.jpg",
+      "Id": "M:\\1597_TranMinhNhut_ThucHanhWeb\\wwwroot\\images\\banner-2.jpg",
       "PackagePath": "staticwebassets\\images\\banner-2.jpg"
     },
     {
-      "Id": "M:\\2380601597_TranMinhNhut\\Bai2\\WebBanHang\\WebBanHang\\wwwroot\\images\\product-1.jpg",
+      "Id": "M:\\1597_TranMinhNhut_ThucHanhWeb\\wwwroot\\images\\de7a1794-8c7e-4e9e-93db-302bf4dc13ef_z4784942684593-d363ab299f615f64045028c35cbf9ad8-58841c80-db07-4639-ac2c-c32348300a9c.webp",
+      "PackagePath": "staticwebassets\\images\\de7a1794-8c7e-4e9e-93db-302bf4dc13ef_z4784942684593-d363ab299f615f64045028c35cbf9ad8-58841c80-db07-4639-ac2c-c32348300a9c.webp"
+    },
+    {
+      "Id": "M:\\1597_TranMinhNhut_ThucHanhWeb\\wwwroot\\images\\placeholder-product.png",
+      "PackagePath": "staticwebassets\\images\\placeholder-product.png"
+    },
+    {
+      "Id": "M:\\1597_TranMinhNhut_ThucHanhWeb\\wwwroot\\images\\product-1.jpg",
       "PackagePath": "staticwebassets\\images\\product-1.jpg"
     },
     {
-      "Id": "M:\\2380601597_TranMinhNhut\\Bai2\\WebBanHang\\WebBanHang\\wwwroot\\images\\product-2.jpg",
+      "Id": "M:\\1597_TranMinhNhut_ThucHanhWeb\\wwwroot\\images\\product-2.jpg",
       "PackagePath": "staticwebassets\\images\\product-2.jpg"
     },
     {
-      "Id": "M:\\2380601597_TranMinhNhut\\Bai2\\WebBanHang\\WebBanHang\\wwwroot\\images\\product-3.jpg",
+      "Id": "M:\\1597_TranMinhNhut_ThucHanhWeb\\wwwroot\\images\\product-3.jpg",
       "PackagePath": "staticwebassets\\images\\product-3.jpg"
     },
     {
-      "Id": "M:\\2380601597_TranMinhNhut\\Bai2\\WebBanHang\\WebBanHang\\wwwroot\\images\\product-4.jpg",
+      "Id": "M:\\1597_TranMinhNhut_ThucHanhWeb\\wwwroot\\images\\product-4.jpg",
       "PackagePath": "staticwebassets\\images\\product-4.jpg"
     },
     {
-      "Id": "M:\\2380601597_TranMinhNhut\\Bai2\\WebBanHang\\WebBanHang\\wwwroot\\images\\product-5.jpg",
+      "Id": "M:\\1597_TranMinhNhut_ThucHanhWeb\\wwwroot\\images\\product-5.jpg",
       "PackagePath": "staticwebassets\\images\\product-5.jpg"
     },
     {
-      "Id": "M:\\2380601597_TranMinhNhut\\Bai2\\WebBanHang\\WebBanHang\\wwwroot\\images\\sub-banner-1.jpg",
+      "Id": "M:\\1597_TranMinhNhut_ThucHanhWeb\\wwwroot\\images\\sub-banner-1.jpg",
       "PackagePath": "staticwebassets\\images\\sub-banner-1.jpg"
     },
     {
-      "Id": "M:\\2380601597_TranMinhNhut\\Bai2\\WebBanHang\\WebBanHang\\wwwroot\\images\\sub-banner-2.jpg",
+      "Id": "M:\\1597_TranMinhNhut_ThucHanhWeb\\wwwroot\\images\\sub-banner-2.jpg",
       "PackagePath": "staticwebassets\\images\\sub-banner-2.jpg"
     },
     {
-      "Id": "M:\\2380601597_TranMinhNhut\\Bai2\\WebBanHang\\WebBanHang\\wwwroot\\js\\site.js",
+      "Id": "M:\\1597_TranMinhNhut_ThucHanhWeb\\wwwroot\\js\\site.js",
       "PackagePath": "staticwebassets\\js\\site.js"
     },
     {
-      "Id": "M:\\2380601597_TranMinhNhut\\Bai2\\WebBanHang\\WebBanHang\\wwwroot\\lib\\bootstrap\\LICENSE",
+      "Id": "M:\\1597_TranMinhNhut_ThucHanhWeb\\wwwroot\\lib\\bootstrap\\LICENSE",
       "PackagePath": "staticwebassets\\lib\\bootstrap"
     },
     {
-      "Id": "M:\\2380601597_TranMinhNhut\\Bai2\\WebBanHang\\WebBanHang\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.css",
+      "Id": "M:\\1597_TranMinhNhut_ThucHanhWeb\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.css",
       "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-grid.css"
     },
     {
-      "Id": "M:\\2380601597_TranMinhNhut\\Bai2\\WebBanHang\\WebBanHang\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.css.map",
+      "Id": "M:\\1597_TranMinhNhut_ThucHanhWeb\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.css.map",
       "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-grid.css.map"
     },
     {
-      "Id": "M:\\2380601597_TranMinhNhut\\Bai2\\WebBanHang\\WebBanHang\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.min.css",
+      "Id": "M:\\1597_TranMinhNhut_ThucHanhWeb\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.min.css",
       "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-grid.min.css"
     },
     {
-      "Id": "M:\\2380601597_TranMinhNhut\\Bai2\\WebBanHang\\WebBanHang\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.min.css.map",
+      "Id": "M:\\1597_TranMinhNhut_ThucHanhWeb\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.min.css.map",
       "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-grid.min.css.map"
     },
     {
-      "Id": "M:\\2380601597_TranMinhNhut\\Bai2\\WebBanHang\\WebBanHang\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.rtl.css",
+      "Id": "M:\\1597_TranMinhNhut_ThucHanhWeb\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.rtl.css",
       "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-grid.rtl.css"
     },
     {
-      "Id": "M:\\2380601597_TranMinhNhut\\Bai2\\WebBanHang\\WebBanHang\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.rtl.css.map",
+      "Id": "M:\\1597_TranMinhNhut_ThucHanhWeb\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.rtl.css.map",
       "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-grid.rtl.css.map"
     },
     {
-      "Id": "M:\\2380601597_TranMinhNhut\\Bai2\\WebBanHang\\WebBanHang\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.rtl.min.css",
+      "Id": "M:\\1597_TranMinhNhut_ThucHanhWeb\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.rtl.min.css",
       "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-grid.rtl.min.css"
     },
     {
-      "Id": "M:\\2380601597_TranMinhNhut\\Bai2\\WebBanHang\\WebBanHang\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.rtl.min.css.map",
+      "Id": "M:\\1597_TranMinhNhut_ThucHanhWeb\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-grid.rtl.min.css.map",
       "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-grid.rtl.min.css.map"
     },
     {
-      "Id": "M:\\2380601597_TranMinhNhut\\Bai2\\WebBanHang\\WebBanHang\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.css",
+      "Id": "M:\\1597_TranMinhNhut_ThucHanhWeb\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.css",
       "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.css"
     },
     {
-      "Id": "M:\\2380601597_TranMinhNhut\\Bai2\\WebBanHang\\WebBanHang\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.css.map",
+      "Id": "M:\\1597_TranMinhNhut_ThucHanhWeb\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.css.map",
       "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.css.map"
     },
     {
-      "Id": "M:\\2380601597_TranMinhNhut\\Bai2\\WebBanHang\\WebBanHang\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.min.css",
+      "Id": "M:\\1597_TranMinhNhut_ThucHanhWeb\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.min.css",
       "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.min.css"
     },
     {
-      "Id": "M:\\2380601597_TranMinhNhut\\Bai2\\WebBanHang\\WebBanHang\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.min.css.map",
+      "Id": "M:\\1597_TranMinhNhut_ThucHanhWeb\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.min.css.map",
       "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.min.css.map"
     },
     {
-      "Id": "M:\\2380601597_TranMinhNhut\\Bai2\\WebBanHang\\WebBanHang\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.rtl.css",
+      "Id": "M:\\1597_TranMinhNhut_ThucHanhWeb\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.rtl.css",
       "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.rtl.css"
     },
     {
-      "Id": "M:\\2380601597_TranMinhNhut\\Bai2\\WebBanHang\\WebBanHang\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.rtl.css.map",
+      "Id": "M:\\1597_TranMinhNhut_ThucHanhWeb\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.rtl.css.map",
       "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.rtl.css.map"
     },
     {
-      "Id": "M:\\2380601597_TranMinhNhut\\Bai2\\WebBanHang\\WebBanHang\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.rtl.min.css",
+      "Id": "M:\\1597_TranMinhNhut_ThucHanhWeb\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.rtl.min.css",
       "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.rtl.min.css"
     },
     {
-      "Id": "M:\\2380601597_TranMinhNhut\\Bai2\\WebBanHang\\WebBanHang\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.rtl.min.css.map",
+      "Id": "M:\\1597_TranMinhNhut_ThucHanhWeb\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.rtl.min.css.map",
       "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-reboot.rtl.min.css.map"
     },
     {
-      "Id": "M:\\2380601597_TranMinhNhut\\Bai2\\WebBanHang\\WebBanHang\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.css",
+      "Id": "M:\\1597_TranMinhNhut_ThucHanhWeb\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.css",
       "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.css"
     },
     {
-      "Id": "M:\\2380601597_TranMinhNhut\\Bai2\\WebBanHang\\WebBanHang\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.css.map",
+      "Id": "M:\\1597_TranMinhNhut_ThucHanhWeb\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.css.map",
       "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.css.map"
     },
     {
-      "Id": "M:\\2380601597_TranMinhNhut\\Bai2\\WebBanHang\\WebBanHang\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.min.css",
+      "Id": "M:\\1597_TranMinhNhut_ThucHanhWeb\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.min.css",
       "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.min.css"
     },
     {
-      "Id": "M:\\2380601597_TranMinhNhut\\Bai2\\WebBanHang\\WebBanHang\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.min.css.map",
+      "Id": "M:\\1597_TranMinhNhut_ThucHanhWeb\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.min.css.map",
       "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.min.css.map"
     },
     {
-      "Id": "M:\\2380601597_TranMinhNhut\\Bai2\\WebBanHang\\WebBanHang\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.rtl.css",
+      "Id": "M:\\1597_TranMinhNhut_ThucHanhWeb\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.rtl.css",
       "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.rtl.css"
     },
     {
-      "Id": "M:\\2380601597_TranMinhNhut\\Bai2\\WebBanHang\\WebBanHang\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.rtl.css.map",
+      "Id": "M:\\1597_TranMinhNhut_ThucHanhWeb\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.rtl.css.map",
       "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.rtl.css.map"
     },
     {
-      "Id": "M:\\2380601597_TranMinhNhut\\Bai2\\WebBanHang\\WebBanHang\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.rtl.min.css",
+      "Id": "M:\\1597_TranMinhNhut_ThucHanhWeb\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.rtl.min.css",
       "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.rtl.min.css"
     },
     {
-      "Id": "M:\\2380601597_TranMinhNhut\\Bai2\\WebBanHang\\WebBanHang\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.rtl.min.css.map",
+      "Id": "M:\\1597_TranMinhNhut_ThucHanhWeb\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.rtl.min.css.map",
       "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap-utilities.rtl.min.css.map"
     },
     {
-      "Id": "M:\\2380601597_TranMinhNhut\\Bai2\\WebBanHang\\WebBanHang\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.css",
+      "Id": "M:\\1597_TranMinhNhut_ThucHanhWeb\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.css",
       "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap.css"
     },
     {
-      "Id": "M:\\2380601597_TranMinhNhut\\Bai2\\WebBanHang\\WebBanHang\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.css.map",
+      "Id": "M:\\1597_TranMinhNhut_ThucHanhWeb\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.css.map",
       "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap.css.map"
     },
     {
-      "Id": "M:\\2380601597_TranMinhNhut\\Bai2\\WebBanHang\\WebBanHang\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.min.css",
+      "Id": "M:\\1597_TranMinhNhut_ThucHanhWeb\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.min.css",
       "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap.min.css"
     },
     {
-      "Id": "M:\\2380601597_TranMinhNhut\\Bai2\\WebBanHang\\WebBanHang\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.min.css.map",
+      "Id": "M:\\1597_TranMinhNhut_ThucHanhWeb\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.min.css.map",
       "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap.min.css.map"
     },
     {
-      "Id": "M:\\2380601597_TranMinhNhut\\Bai2\\WebBanHang\\WebBanHang\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.rtl.css",
+      "Id": "M:\\1597_TranMinhNhut_ThucHanhWeb\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.rtl.css",
       "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap.rtl.css"
     },
     {
-      "Id": "M:\\2380601597_TranMinhNhut\\Bai2\\WebBanHang\\WebBanHang\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.rtl.css.map",
+      "Id": "M:\\1597_TranMinhNhut_ThucHanhWeb\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.rtl.css.map",
       "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap.rtl.css.map"
     },
     {
-      "Id": "M:\\2380601597_TranMinhNhut\\Bai2\\WebBanHang\\WebBanHang\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.rtl.min.css",
+      "Id": "M:\\1597_TranMinhNhut_ThucHanhWeb\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.rtl.min.css",
       "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap.rtl.min.css"
     },
     {
-      "Id": "M:\\2380601597_TranMinhNhut\\Bai2\\WebBanHang\\WebBanHang\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.rtl.min.css.map",
+      "Id": "M:\\1597_TranMinhNhut_ThucHanhWeb\\wwwroot\\lib\\bootstrap\\dist\\css\\bootstrap.rtl.min.css.map",
       "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\css\\bootstrap.rtl.min.css.map"
     },
     {
-      "Id": "M:\\2380601597_TranMinhNhut\\Bai2\\WebBanHang\\WebBanHang\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.bundle.js",
+      "Id": "M:\\1597_TranMinhNhut_ThucHanhWeb\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.bundle.js",
       "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\js\\bootstrap.bundle.js"
     },
     {
-      "Id": "M:\\2380601597_TranMinhNhut\\Bai2\\WebBanHang\\WebBanHang\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.bundle.js.map",
+      "Id": "M:\\1597_TranMinhNhut_ThucHanhWeb\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.bundle.js.map",
       "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\js\\bootstrap.bundle.js.map"
     },
     {
-      "Id": "M:\\2380601597_TranMinhNhut\\Bai2\\WebBanHang\\WebBanHang\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.bundle.min.js",
+      "Id": "M:\\1597_TranMinhNhut_ThucHanhWeb\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.bundle.min.js",
       "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\js\\bootstrap.bundle.min.js"
     },
     {
-      "Id": "M:\\2380601597_TranMinhNhut\\Bai2\\WebBanHang\\WebBanHang\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.bundle.min.js.map",
+      "Id": "M:\\1597_TranMinhNhut_ThucHanhWeb\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.bundle.min.js.map",
       "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\js\\bootstrap.bundle.min.js.map"
     },
     {
-      "Id": "M:\\2380601597_TranMinhNhut\\Bai2\\WebBanHang\\WebBanHang\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.esm.js",
+      "Id": "M:\\1597_TranMinhNhut_ThucHanhWeb\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.esm.js",
       "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\js\\bootstrap.esm.js"
     },
     {
-      "Id": "M:\\2380601597_TranMinhNhut\\Bai2\\WebBanHang\\WebBanHang\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.esm.js.map",
+      "Id": "M:\\1597_TranMinhNhut_ThucHanhWeb\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.esm.js.map",
       "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\js\\bootstrap.esm.js.map"
     },
     {
-      "Id": "M:\\2380601597_TranMinhNhut\\Bai2\\WebBanHang\\WebBanHang\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.esm.min.js",
+      "Id": "M:\\1597_TranMinhNhut_ThucHanhWeb\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.esm.min.js",
       "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\js\\bootstrap.esm.min.js"
     },
     {
-      "Id": "M:\\2380601597_TranMinhNhut\\Bai2\\WebBanHang\\WebBanHang\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.esm.min.js.map",
+      "Id": "M:\\1597_TranMinhNhut_ThucHanhWeb\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.esm.min.js.map",
       "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\js\\bootstrap.esm.min.js.map"
     },
     {
-      "Id": "M:\\2380601597_TranMinhNhut\\Bai2\\WebBanHang\\WebBanHang\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.js",
+      "Id": "M:\\1597_TranMinhNhut_ThucHanhWeb\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.js",
       "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\js\\bootstrap.js"
     },
     {
-      "Id": "M:\\2380601597_TranMinhNhut\\Bai2\\WebBanHang\\WebBanHang\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.js.map",
+      "Id": "M:\\1597_TranMinhNhut_ThucHanhWeb\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.js.map",
       "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\js\\bootstrap.js.map"
     },
     {
-      "Id": "M:\\2380601597_TranMinhNhut\\Bai2\\WebBanHang\\WebBanHang\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.min.js",
+      "Id": "M:\\1597_TranMinhNhut_ThucHanhWeb\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.min.js",
       "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\js\\bootstrap.min.js"
     },
     {
-      "Id": "M:\\2380601597_TranMinhNhut\\Bai2\\WebBanHang\\WebBanHang\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.min.js.map",
+      "Id": "M:\\1597_TranMinhNhut_ThucHanhWeb\\wwwroot\\lib\\bootstrap\\dist\\js\\bootstrap.min.js.map",
       "PackagePath": "staticwebassets\\lib\\bootstrap\\dist\\js\\bootstrap.min.js.map"
     },
     {
-      "Id": "M:\\2380601597_TranMinhNhut\\Bai2\\WebBanHang\\WebBanHang\\wwwroot\\lib\\jquery-validation-unobtrusive\\LICENSE.txt",
+      "Id": "M:\\1597_TranMinhNhut_ThucHanhWeb\\wwwroot\\lib\\jquery-validation-unobtrusive\\LICENSE.txt",
       "PackagePath": "staticwebassets\\lib\\jquery-validation-unobtrusive\\LICENSE.txt"
     },
     {
-      "Id": "M:\\2380601597_TranMinhNhut\\Bai2\\WebBanHang\\WebBanHang\\wwwroot\\lib\\jquery-validation-unobtrusive\\jquery.validate.unobtrusive.js",
+      "Id": "M:\\1597_TranMinhNhut_ThucHanhWeb\\wwwroot\\lib\\jquery-validation-unobtrusive\\jquery.validate.unobtrusive.js",
       "PackagePath": "staticwebassets\\lib\\jquery-validation-unobtrusive\\jquery.validate.unobtrusive.js"
     },
     {
-      "Id": "M:\\2380601597_TranMinhNhut\\Bai2\\WebBanHang\\WebBanHang\\wwwroot\\lib\\jquery-validation-unobtrusive\\jquery.validate.unobtrusive.min.js",
+      "Id": "M:\\1597_TranMinhNhut_ThucHanhWeb\\wwwroot\\lib\\jquery-validation-unobtrusive\\jquery.validate.unobtrusive.min.js",
       "PackagePath": "staticwebassets\\lib\\jquery-validation-unobtrusive\\jquery.validate.unobtrusive.min.js"
     },
     {
-      "Id": "M:\\2380601597_TranMinhNhut\\Bai2\\WebBanHang\\WebBanHang\\wwwroot\\lib\\jquery-validation\\LICENSE.md",
+      "Id": "M:\\1597_TranMinhNhut_ThucHanhWeb\\wwwroot\\lib\\jquery-validation\\LICENSE.md",
       "PackagePath": "staticwebassets\\lib\\jquery-validation\\LICENSE.md"
     },
     {
-      "Id": "M:\\2380601597_TranMinhNhut\\Bai2\\WebBanHang\\WebBanHang\\wwwroot\\lib\\jquery-validation\\dist\\additional-methods.js",
+      "Id": "M:\\1597_TranMinhNhut_ThucHanhWeb\\wwwroot\\lib\\jquery-validation\\dist\\additional-methods.js",
       "PackagePath": "staticwebassets\\lib\\jquery-validation\\dist\\additional-methods.js"
     },
     {
-      "Id": "M:\\2380601597_TranMinhNhut\\Bai2\\WebBanHang\\WebBanHang\\wwwroot\\lib\\jquery-validation\\dist\\additional-methods.min.js",
+      "Id": "M:\\1597_TranMinhNhut_ThucHanhWeb\\wwwroot\\lib\\jquery-validation\\dist\\additional-methods.min.js",
       "PackagePath": "staticwebassets\\lib\\jquery-validation\\dist\\additional-methods.min.js"
     },
     {
-      "Id": "M:\\2380601597_TranMinhNhut\\Bai2\\WebBanHang\\WebBanHang\\wwwroot\\lib\\jquery-validation\\dist\\jquery.validate.js",
+      "Id": "M:\\1597_TranMinhNhut_ThucHanhWeb\\wwwroot\\lib\\jquery-validation\\dist\\jquery.validate.js",
       "PackagePath": "staticwebassets\\lib\\jquery-validation\\dist\\jquery.validate.js"
     },
     {
-      "Id": "M:\\2380601597_TranMinhNhut\\Bai2\\WebBanHang\\WebBanHang\\wwwroot\\lib\\jquery-validation\\dist\\jquery.validate.min.js",
+      "Id": "M:\\1597_TranMinhNhut_ThucHanhWeb\\wwwroot\\lib\\jquery-validation\\dist\\jquery.validate.min.js",
       "PackagePath": "staticwebassets\\lib\\jquery-validation\\dist\\jquery.validate.min.js"
     },
     {
-      "Id": "M:\\2380601597_TranMinhNhut\\Bai2\\WebBanHang\\WebBanHang\\wwwroot\\lib\\jquery\\LICENSE.txt",
+      "Id": "M:\\1597_TranMinhNhut_ThucHanhWeb\\wwwroot\\lib\\jquery\\LICENSE.txt",
       "PackagePath": "staticwebassets\\lib\\jquery\\LICENSE.txt"
     },
     {
-      "Id": "M:\\2380601597_TranMinhNhut\\Bai2\\WebBanHang\\WebBanHang\\wwwroot\\lib\\jquery\\dist\\jquery.js",
+      "Id": "M:\\1597_TranMinhNhut_ThucHanhWeb\\wwwroot\\lib\\jquery\\dist\\jquery.js",
       "PackagePath": "staticwebassets\\lib\\jquery\\dist\\jquery.js"
     },
     {
-      "Id": "M:\\2380601597_TranMinhNhut\\Bai2\\WebBanHang\\WebBanHang\\wwwroot\\lib\\jquery\\dist\\jquery.min.js",
+      "Id": "M:\\1597_TranMinhNhut_ThucHanhWeb\\wwwroot\\lib\\jquery\\dist\\jquery.min.js",
       "PackagePath": "staticwebassets\\lib\\jquery\\dist\\jquery.min.js"
     },
     {
-      "Id": "M:\\2380601597_TranMinhNhut\\Bai2\\WebBanHang\\WebBanHang\\wwwroot\\lib\\jquery\\dist\\jquery.min.map",
+      "Id": "M:\\1597_TranMinhNhut_ThucHanhWeb\\wwwroot\\lib\\jquery\\dist\\jquery.min.map",
       "PackagePath": "staticwebassets\\lib\\jquery\\dist\\jquery.min.map"
     },
     {

@@ -1,0 +1,147 @@
+﻿@model WebBanHang.Models.Order
+
+@{
+    ViewData["Title"] = "Đặt hàng thành công";
+
+    var paymentName = Model.PaymentMethod switch
+    {
+        "CreditCard" => "Thẻ tín dụng / Thẻ ghi nợ",
+        "ApplePay" => "Apple PAY",
+        "EWallet" => "Ví điện tử",
+        "BankTransfer" => "Chuyển khoản ngân hàng",
+        "COD" => "COD / Tiền mặt",
+        _ => string.IsNullOrWhiteSpace(Model.PaymentMethod) ? "Chưa xác định" : Model.PaymentMethod
+    };
+
+    var statusText = Model.Status switch
+    {
+        "Pending" => "Chờ xử lý",
+        "PaymentPending" => "Chờ thanh toán",
+        "Confirmed" => "Đã xác nhận",
+        "Shipping" => "Đang giao hàng",
+        "Delivered" => "Đã giao hàng",
+        "Cancelled" => "Đã hủy",
+        _ => Model.Status
+    };
+}
+
+<div class="page-container">
+    <div class="modern-card mx-auto" style="max-width: 900px;">
+        <div class="card-body p-5 text-center">
+            <i class="fa-solid fa-circle-check fa-4x text-success mb-4"></i>
+
+            <h2 class="fw-bold text-success mb-3">
+                Đặt hàng thành công!
+            </h2>
+
+            <p class="text-muted mb-4">
+                Cảm ơn bạn đã mua hàng. Đơn hàng của bạn đã được ghi nhận.
+            </p>
+
+            <div class="text-start bg-light rounded-3 p-4 mb-4">
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <p class="mb-2">
+                            <strong>Mã đơn hàng:</strong> #@Model.Id
+                        </p>
+
+                        <p class="mb-2">
+                            <strong>Người nhận:</strong> @Model.CustomerName
+                        </p>
+
+                        <p class="mb-2">
+                            <strong>Số điện thoại:</strong> @Model.CustomerPhone
+                        </p>
+                    </div>
+
+                    <div class="col-md-6">
+                        <p class="mb-2">
+                            <strong>Địa chỉ:</strong> @Model.ShippingAddress
+                        </p>
+
+                        <p class="mb-2">
+                            <strong>Phương thức thanh toán:</strong> @paymentName
+                        </p>
+
+                        <p class="mb-0">
+                            <strong>Trạng thái:</strong>
+                            <span class="badge bg-warning text-dark">@statusText</span>
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <h5 class="fw-bold text-start mb-3">Chi tiết sản phẩm</h5>
+
+            <div class="table-responsive mb-4">
+                <table class="table align-middle">
+                    <thead>
+                        <tr>
+                            <th class="text-start">Sản phẩm</th>
+                            <th>Số lượng</th>
+                            <th>Giá</th>
+                            <th>Thành tiền</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        @if (Model.OrderDetails != null && Model.OrderDetails.Any())
+                        {
+                            foreach (var item in Model.OrderDetails)
+                            {
+                                <tr>
+                                    <td class="text-start">
+                                        @(item.Product?.Name ?? "Sản phẩm")
+                                    </td>
+                                    <td>@item.Quantity</td>
+                                    <td>@item.Price.ToString("N0") đ</td>
+                                    <td>@((item.Price * item.Quantity).ToString("N0")) đ</td>
+                                </tr>
+                            }
+                        }
+                        else
+                        {
+                            <tr>
+                                <td colspan="4" class="text-muted">
+                                    Không có chi tiết sản phẩm.
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="d-flex justify-content-between align-items-center border-top pt-3 mb-4">
+                <span class="fw-bold fs-5">Tổng tiền hàng:</span>
+                <span class="fw-bold">@((Model.SubTotal > 0 ? Model.SubTotal : (Model.OrderDetails?.Sum(x => x.Price * x.Quantity) ?? 0m)).ToString("N0")) đ</span>
+            </div>
+
+            <div class="d-flex justify-content-between align-items-center mb-2">
+                <span>Phí vận chuyển:</span>
+                <span>@Model.ShippingFee.ToString("N0") đ</span>
+            </div>
+
+            <div class="d-flex justify-content-between align-items-center mb-2">
+                <span>Giảm giá:</span>
+                <span class="text-danger">-@Model.DiscountAmount.ToString("N0") đ</span>
+            </div>
+
+            <div class="d-flex justify-content-between align-items-center border-top pt-3 mb-4">
+                <span class="fw-bold fs-5">Tổng thanh toán:</span>
+                <span class="fw-bold fs-4" style="color:#04AA6D;">@Model.TotalPrice.ToString("N0") đ</span>
+            </div>
+
+            <div class="d-flex gap-3 justify-content-center flex-wrap">
+                <a asp-controller="Product" asp-action="Index" class="modern-btn btn-gradient px-4">
+                    <i class="fa-solid fa-arrow-left me-1"></i>
+                    Tiếp tục mua sắm
+                </a>
+
+                <a asp-controller="Orders" asp-action="Index" class="modern-btn modern-btn-secondary px-4">
+                    <i class="fa-solid fa-box me-1"></i>
+                    Xem đơn hàng của tôi
+                </a>
+            </div>
+        </div>
+    </div>
+</div>

@@ -37,6 +37,17 @@
                    class="nav-link text-decoration-none @(ViewContext.RouteData.Values["controller"]?.ToString() == "Order" ? "active" : "")">
                     <i class="fa-solid fa-receipt w-20px text-center me-2"></i> Quản lý đơn hàng
                 </a>
+                <a asp-area="Admin" asp-controller="Voucher" asp-action="Index"
+                   class="nav-link text-decoration-none @(ViewContext.RouteData.Values["controller"]?.ToString() == "Voucher" ? "active" : "")">
+                    <i class="fa-solid fa-ticket w-20px text-center me-2"></i> Quản lý voucher
+                </a>
+                <a asp-area="Admin"
+                   asp-controller="Users"
+                   asp-action="Index"
+                   class="nav-link text-decoration-none @(ViewContext.RouteData.Values["controller"]?.ToString() == "Users" ? "active" : "")">
+                    <i class="fa-solid fa-users-gear me-2"></i>
+                    Quản lý tài khoản
+                </a>
             </nav>
 
             <div class="mt-auto p-3">

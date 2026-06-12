@@ -1,14 +1,55 @@
 @model IEnumerable<WebBanHang.Models.Order>
+
 @{
     ViewData["Title"] = "Đơn hàng của bạn";
+    var rewardPoints = ViewBag.RewardPoints ?? 0;
+    var memberTier = ViewBag.MemberTier as string ?? "Member";
+
+    string StatusText(string status) => (status?.Trim() ?? "Pending") switch
+    {
+        "Pending" => "Đang xử lý",
+        "PaymentPending" => "Chờ thanh toán",
+        "Confirmed" => "Đã xác nhận",
+        "Shipping" => "Đang vận chuyển",
+        "Delivered" => "Đã giao",
+        "Cancelled" => "Đã hủy",
+        var value => value
+    };
+
+    string StatusClass(string status) => (status?.Trim() ?? "Pending") switch
+    {
+        "Pending" => "bg-warning text-dark",
+        "PaymentPending" => "bg-secondary text-white",
+        "Confirmed" => "bg-info text-white",
+        "Shipping" => "bg-primary text-white",
+        "Delivered" => "bg-success text-white",
+        "Cancelled" => "bg-danger text-white",
+        _ => "bg-secondary text-white"
+    };
 }
 
 <div class="page-container fade-in">
-    <h3 class="fw-bold mb-4">
-        <i class="fa-solid fa-box me-2 text-primary"></i>Đơn hàng của bạn
-    </h3>
+    <div class="d-flex flex-column flex-lg-row justify-content-between gap-3 mb-4">
+        <div>
+            <h3 class="fw-bold mb-1">
+                <i class="fa-solid fa-box me-2 text-primary"></i>Đơn hàng của bạn
+            </h3>
+            <div class="text-muted">Theo dõi lịch sử mua hàng và trạng thái giao hàng.</div>
+        </div>
 
-    @if (!Model.Any())
+        <div class="d-flex gap-3 flex-wrap">
+            <div class="modern-card px-4 py-3">
+                <div class="text-muted small">Điểm thưởng tích lũy</div>
+                <div class="fw-bold fs-4 text-primary">@rewardPoints</div>
+            </div>
+            <div class="modern-card px-4 py-3">
+                <div class="text-muted small">Hạng thành viên</div>
+                <div class="fw-bold fs-4 text-success">@memberTier</div>
+            </div>
+        </div>
+    </div>
+
+    @if (Model == null || !Model.Any())
     {
         <div class="empty-state">
             <i class="fa-solid fa-box-open empty-state-icon"></i>
@@ -24,13 +65,14 @@
                     <table class="modern-table">
                         <thead>
                             <tr>
-                                <th style="width: 100px;">Mã ĐH</th>
-                                <th style="width: 150px;">Ngày đặt</th>
-                                <th style="width: 180px;">Người nhận</th>
-                                <th>Địa chỉ giao</th>
-                                <th>Chi tiết sản phẩm</th>
-                                <th style="width: 140px;">Tổng tiền</th>
-                                <th style="width: 150px;">Trạng thái</th>
+                                <th>Mã đơn</th>
+                                <th>Ngày đặt</th>
+                                <th>Người nhận</th>
+                                <th>Địa chỉ</th>
+                                <th>Sản phẩm</th>
+                                <th>Tổng tiền</th>
+                                <th>Trạng thái</th>
+                                <th>Thao tác</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -44,47 +86,41 @@
                                         <small class="text-muted">@order.CustomerPhone</small>
                                     </td>
                                     <td>
-                                        <div class="text-truncate" style="max-width: 180px;" title="@order.ShippingAddress">
-                                            @order.ShippingAddress
+                                        <div class="text-truncate" style="max-width: 220px;" title="@($"{order.ShippingAddress}, {order.Ward}, {order.District}, {order.Province}")">
+                                            @order.ShippingAddress, @order.Ward, @order.District, @order.Province
                                         </div>
                                     </td>
                                     <td>
                                         <ul class="list-unstyled mb-0 small lh-sm">
-                                            @if (order.OrderDetails != null)
+                                            @foreach (var item in order.OrderDetails)
                                             {
-                                                foreach (var item in order.OrderDetails)
-                                                {
-                                                    <li>• @item.Product?.Name <span class="text-muted">(x@item.Quantity)</span></li>
-                                                }
+                                                <li>
+                                                    • @(item.Product?.Name ?? "Sản phẩm")
+                                                    <span class="text-muted">(x@(item.Quantity))</span>
+                                                </li>
                                             }
                                         </ul>
                                     </td>
                                     <td class="fw-bold text-danger">@order.TotalPrice.ToString("N0") đ</td>
                                     <td>
-                                        @if (order.Status == "Pending")
-                                        {
-                                            <span class="badge bg-warning text-dark px-3 py-1 rounded-pill">Chờ xử lý</span>
-                                        }
-                                        else if (order.Status == "Confirmed")
-                                        {
-                                            <span class="badge bg-info text-white px-3 py-1 rounded-pill">Đã chấp nhận</span>
-                                        }
-                                        else if (order.Status == "Shipping")
-                                        {
-                                            <span class="badge bg-primary text-white px-3 py-1 rounded-pill">Đang giao hàng</span>
-                                        }
-                                        else if (order.Status == "Delivered")
-                                        {
-                                            <span class="badge bg-success text-white px-3 py-1 rounded-pill">Đã giao hàng</span>
-                                        }
-                                        else if (order.Status == "Cancelled")
-                                        {
-                                            <span class="badge bg-danger text-white px-3 py-1 rounded-pill">Đã hủy</span>
-                                        }
-                                        else
-                                        {
-                                            <span class="badge bg-secondary text-white px-3 py-1 rounded-pill">@order.Status</span>
-                                        }
+                                        <span class="badge @StatusClass(order.Status) px-3 py-1 rounded-pill">@StatusText(order.Status)</span>
+                                    </td>
+                                    <td>
+                                        <div class="d-flex flex-column gap-2">
+                                            <a asp-controller="Orders" asp-action="MyOrders" asp-route-id="@order.Id" class="modern-btn modern-btn-secondary btn-sm">
+                                                <i class="fa-solid fa-eye me-1"></i>Xem chi tiết
+                                            </a>
+
+                                            @if (order.Status == "Delivered" || order.Status == "Cancelled")
+                                            {
+                                                <form asp-controller="Orders" asp-action="ReOrder" asp-route-id="@order.Id" method="post" class="m-0">
+                                                    @Html.AntiForgeryToken()
+                                                    <button type="submit" class="modern-btn btn-gradient btn-sm w-100">
+                                                        <i class="fa-solid fa-rotate-right me-1"></i>Đặt lại
+                                                    </button>
+                                                </form>
+                                            }
+                                        </div>
                                     </td>
                                 </tr>
                             }

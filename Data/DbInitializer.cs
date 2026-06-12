@@ -59,6 +59,36 @@ namespace WebBanHang.Data
                     await userManager.AddToRoleAsync(customerUser, "Customer");
                 }
             }
+
+            if (!context.Vouchers.Any(v => v.Code == "LAB05"))
+            {
+                context.Vouchers.Add(new Voucher
+                {
+                    Code = "LAB05",
+                    DiscountType = "Percent",
+                    Value = 10,
+                    MinOrderAmount = 0,
+                    IsActive = true,
+                    StartDate = DateTime.Now.AddDays(-1),
+                    EndDate = DateTime.Now.AddYears(1)
+                });
+            }
+
+            if (!context.Vouchers.Any(v => v.Code == "FREESHIP"))
+            {
+                context.Vouchers.Add(new Voucher
+                {
+                    Code = "FREESHIP",
+                    DiscountType = "FreeShip",
+                    Value = 0,
+                    MinOrderAmount = 0,
+                    IsActive = true,
+                    StartDate = DateTime.Now.AddDays(-1),
+                    EndDate = DateTime.Now.AddYears(1)
+                });
+            }
+
+            await context.SaveChangesAsync();
         }
     }
 }

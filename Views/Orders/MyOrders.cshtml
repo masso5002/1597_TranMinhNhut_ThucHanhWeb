@@ -1,0 +1,183 @@
+@model WebBanHang.Models.Order
+
+@{
+    ViewData["Title"] = $"Chi tiết đơn hàng #{Model.Id}";
+    var subTotal = Model.SubTotal > 0 ? Model.SubTotal : Model.OrderDetails.Sum(x => x.Price * x.Quantity);
+    var paymentName = Model.PaymentMethod switch
+    {
+        "CreditCard" => "Thẻ tín dụng / Thẻ ghi nợ",
+        "ApplePay" => "ApplePay",
+        "EWallet" => "Ví điện tử",
+        "BankTransfer" => "Chuyển khoản ngân hàng",
+        "COD" => "COD / Tiền mặt",
+        _ => string.IsNullOrWhiteSpace(Model.PaymentMethod) ? "Chưa xác định" : Model.PaymentMethod
+    };
+
+    string StatusText(string status) => (status?.Trim() ?? "Pending") switch
+    {
+        "Pending" => "Đang xử lý",
+        "PaymentPending" => "Chờ thanh toán",
+        "Confirmed" => "Đã xác nhận",
+        "Shipping" => "Đang vận chuyển",
+        "Delivered" => "Đã giao",
+        "Cancelled" => "Đã hủy",
+        var value => value
+    };
+
+    string StatusClass(string status) => (status?.Trim() ?? "Pending") switch
+    {
+        "Pending" => "bg-warning text-dark",
+        "PaymentPending" => "bg-secondary text-white",
+        "Confirmed" => "bg-info text-white",
+        "Shipping" => "bg-primary text-white",
+        "Delivered" => "bg-success text-white",
+        "Cancelled" => "bg-danger text-white",
+        _ => "bg-secondary text-white"
+    };
+
+    bool IsStepDone(string status, string step) => step switch
+    {
+        "Confirmed" => status == "Confirmed" || status == "Shipping" || status == "Delivered",
+        "Sent" => status == "Shipping" || status == "Delivered",
+        "Shipping" => status == "Shipping" || status == "Delivered",
+        "Delivered" => status == "Delivered",
+        _ => false
+    };
+}
+
+<div class="page-container fade-in">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h3 class="fw-bold mb-1">
+                <i class="fa-solid fa-receipt me-2 text-primary"></i>Chi tiết đơn hàng #@Model.Id
+            </h3>
+            <div class="text-muted">Ngày đặt: @Model.OrderDate.ToString("dd/MM/yyyy HH:mm")</div>
+        </div>
+        <a asp-controller="Orders" asp-action="Index" class="modern-btn modern-btn-secondary">
+            <i class="fa-solid fa-arrow-left me-1"></i>Quay lại
+        </a>
+    </div>
+
+    <div class="row g-4 mb-4">
+        <div class="col-lg-6">
+            <div class="modern-card h-100">
+                <div class="card-body p-4">
+                    <h5 class="fw-bold mb-3">Thông tin người nhận</h5>
+                    <p class="mb-2"><strong>Người nhận:</strong> @Model.CustomerName</p>
+                    <p class="mb-2"><strong>Số điện thoại:</strong> @Model.CustomerPhone</p>
+                    <p class="mb-2"><strong>Email:</strong> @(string.IsNullOrWhiteSpace(Model.CustomerEmail) ? "Chưa có" : Model.CustomerEmail)</p>
+                    <p class="mb-0"><strong>Địa chỉ:</strong> @Model.ShippingAddress, @Model.Ward, @Model.District, @Model.Province</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-6">
+            <div class="modern-card h-100">
+                <div class="card-body p-4">
+                    <h5 class="fw-bold mb-3">Thanh toán và trạng thái</h5>
+                    <p class="mb-2"><strong>Phương thức thanh toán:</strong> @paymentName</p>
+                    <p class="mb-2">
+                        <strong>Trạng thái:</strong>
+                        <span class="badge @StatusClass(Model.Status) px-3 py-1 rounded-pill">@StatusText(Model.Status)</span>
+                    </p>
+                    <p class="mb-0"><strong>Ghi chú:</strong> @(string.IsNullOrWhiteSpace(Model.Notes) ? "Không có" : Model.Notes)</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modern-card mb-4">
+        <div class="card-body p-4">
+            <h5 class="fw-bold mb-4">Timeline giao hàng</h5>
+            <div class="row g-3 text-center">
+                @{
+                    var timeline = new[]
+                    {
+                        new { Label = "Đã xác nhận", Step = "Confirmed" },
+                        new { Label = "Đã gửi hàng", Step = "Sent" },
+                        new { Label = "Đang vận chuyển", Step = "Shipping" },
+                        new { Label = "Đã giao", Step = "Delivered" }
+                    };
+                }
+                @foreach (var item in timeline)
+                {
+                    var done = IsStepDone(Model.Status, item.Step);
+                    <div class="col-6 col-lg-3">
+                        <div class="p-3 rounded-3 border @(done ? "bg-success bg-opacity-10 border-success" : "bg-light")">
+                            <i class="fa-solid @(done ? "fa-circle-check text-success" : "fa-circle text-muted") fs-4 mb-2"></i>
+                            <div class="fw-bold">@item.Label</div>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+
+    <div class="modern-table-wrapper mb-4">
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="modern-table mb-0">
+                    <thead>
+                        <tr>
+                            <th>Sản phẩm</th>
+                            <th class="text-end">Đơn giá</th>
+                            <th class="text-center">Số lượng</th>
+                            <th class="text-end">Thành tiền</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var detail in Model.OrderDetails)
+                        {
+                            <tr>
+                                <td>
+                                    <div class="d-flex align-items-center gap-3">
+                                        <img src="@(string.IsNullOrWhiteSpace(detail.Product?.ImageUrl) ? "/images/placeholder-product.png" : detail.Product.ImageUrl)"
+                                             alt="@detail.Product?.Name"
+                                             class="rounded border bg-white"
+                                             style="width:56px;height:56px;object-fit:contain;" />
+                                        <div>
+                                            <div class="fw-bold">@(detail.Product?.Name ?? "Sản phẩm")</div>
+                                            <small class="text-muted">Mã SP: #@detail.ProductId</small>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="text-end">@detail.Price.ToString("N0") đ</td>
+                                <td class="text-center">@detail.Quantity</td>
+                                <td class="text-end fw-bold text-danger">@((detail.Price * detail.Quantity).ToString("N0")) đ</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="modern-card ms-auto" style="max-width: 460px;">
+        <div class="card-body p-4">
+            <h5 class="fw-bold mb-3">Hóa đơn chi tiết</h5>
+            <div class="d-flex justify-content-between mb-2">
+                <span>Tổng tiền hàng:</span>
+                <strong>@subTotal.ToString("N0") đ</strong>
+            </div>
+            <div class="d-flex justify-content-between mb-2">
+                <span>Phí vận chuyển:</span>
+                <strong>@Model.ShippingFee.ToString("N0") đ</strong>
+            </div>
+            <div class="d-flex justify-content-between mb-2">
+                <span>Giảm giá:</span>
+                <strong class="text-danger">-@Model.DiscountAmount.ToString("N0") đ</strong>
+            </div>
+            @if (!string.IsNullOrWhiteSpace(Model.VoucherCode))
+            {
+                <div class="d-flex justify-content-between mb-2">
+                    <span>Mã voucher:</span>
+                    <strong>@Model.VoucherCode</strong>
+                </div>
+            }
+            <div class="d-flex justify-content-between border-top pt-3 mt-3">
+                <span class="fw-bold">Tổng thanh toán:</span>
+                <strong class="fs-4" style="color:#04AA6D;">@Model.TotalPrice.ToString("N0") đ</strong>
+            </div>
+        </div>
+    </div>
+</div>
